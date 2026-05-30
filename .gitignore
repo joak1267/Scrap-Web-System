@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.local
+.env.*.local
+*.sqlite
+credentials.json
+dist/
+dist-electron/
+out/
+bin/
+obj/

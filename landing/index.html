@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scrap Web System - Prospección Outbound de Alta Velocidad</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- ✅ NUEVO: Favicon de la Pestaña Web -->
+  <link rel="icon" type="image/x-icon" href="icon.ico">
+</head>
+<body>
+
+  <!-- ✅ NUEVO: Fondos Degradados Decorativos (Glow Effects) -->
+  <div class="background-glow-top"></div>
+  <div class="background-glow-bottom"></div>
+
+  <!-- ✅ Header Sticky con Glassmorphism -->
+  <header>
+    <a href="#" class="logo-wrapper">
+      <!-- ✅ NUEVO: Logo Cargado desde Archivo .ico -->
+      <img src="icon.ico" class="logo-img" alt="Scrap Web System Logo">
+      <h1 class="logo-title">Scrap Web System</h1>
+    </a>
+    
+    <nav>
+      <a href="#features">Características</a>
+      <a href="#demo">Consola en Vivo</a>
+      <a href="#pricing">Precios</a>
+    </nav>
+
+    <div>
+      <button class="btn-outline btn-trigger-modal" data-price="40.000" data-plan="Licencia de por Vida">Comprar Ahora</button>
+    </div>
+  </header>
+
+  <!-- ✅ Banner de Anuncio Desplazable Continuo -->
+  <div class="announcement-banner">
+    <div class="ticker-content">
+      <span>
+        <svg style="width: 0.875rem; height: 0.875rem; fill: currentColor; margin-right: 0.5rem;" viewBox="0 0 24 24">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+        50% OFF - APROVECHA EL DESCUENTO IMPERDIBLE DE LANZAMIENTO EN TU LICENCIA DE POR VIDA
+      </span>
+      <span>
+        <svg style="width: 0.875rem; height: 0.875rem; fill: currentColor; margin-right: 0.5rem;" viewBox="0 0 24 24">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+        50% OFF - APROVECHA EL DESCUENTO IMPERDIBLE DE LANZAMIENTO EN TU LICENCIA DE POR VIDA
+      </span>
+    </div>
+    <div class="ticker-content" aria-hidden="true">
+      <span>
+        <svg style="width: 0.875rem; height: 0.875rem; fill: currentColor; margin-right: 0.5rem;" viewBox="0 0 24 24">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+        50% OFF - APROVECHA EL DESCUENTO IMPERDIBLE DE LANZAMIENTO EN TU LICENCIA DE POR VIDA
+      </span>
+      <span>
+        <svg style="width: 0.875rem; height: 0.875rem; fill: currentColor; margin-right: 0.5rem;" viewBox="0 0 24 24">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+        50% OFF - APROVECHA EL DESCUENTO IMPERDIBLE DE LANZAMIENTO EN TU LICENCIA DE POR VIDA
+      </span>
+    </div>
+  </div>
+
+  <!-- ✅ NUEVO: Hero Section con Propuesta de Valor y Caja de Precios -->
+  <section class="hero-section">
+    <div class="container">
+      
+      <h2>Extrae cientos de clientes <br><span class="gradient-text">calificados sin competencia</span></h2>
+      
+      <p class="hero-description">
+        Busca en Google Maps y encuentra locales comerciales reales que no tienen sitio web. Automatiza la prospección, extrae sus números de WhatsApp e Instagram y recíbelos en un Excel profesional autolimpiado de duplicados.
+      </p>
+
+      <div class="hero-price-box">
+        <span class="price-crossed">Antes $80.000 ARS</span>
+        <div class="price-current">
+          <span>$40.000 ARS</span>
+          <span class="discount-label">Único Pago</span>
+        </div>
+      </div>
+
+      <div>
+        <button class="btn-primary btn-trigger-modal" data-price="40.000" data-plan="Licencia de por Vida">
+          <span>Obtener Acceso de Por Vida por $40.000</span>
+          <svg style="width: 1.125rem; height: 1.125rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="hero-meta-terms">
+        Licencia Perpetua de por Vida &bull; Sin Tarifas Mensuales &bull; Soporte Técnico
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ NUEVO: Video Section (VSL Container con Aspect-Ratio 16:9 y Terminal Animado) -->
+  <section id="demo" class="vsl-section">
+    <div class="container">
+      <div class="vsl-container">
+        <div class="vsl-player-frame">
+          <!-- Window Header -->
+          <div class="vsl-header-bar">
+            <div class="vsl-dots">
+              <span class="vsl-dot red"></span>
+              <span class="vsl-dot yellow"></span>
+              <span class="vsl-dot green"></span>
+            </div>
+            <div class="vsl-title">Consola del Software - Simulación de Prospección</div>
+            <div style="width: 40px;"></div> <!-- Spacer to center title -->
+          </div>
+
+          <!-- Video Aspect Ratio Wrapper -->
+          <div class="vsl-aspect-box">
+            <!-- Simulated Scraper Terminal -->
+            <div id="terminal-screen" style="width: 100%; height: 100%; background-color: #030712; padding: 1.5rem; text-align: left; font-family: var(--font-mono); font-size: 0.8125rem; color: #94a3b8; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; box-sizing: border-box;">
+              <!-- Start State placeholder log -->
+              <div style="color: #6b7280; font-style: italic;">Haz clic en el botón de reproducción para ver el software escaneando Google Maps en tiempo real...</div>
+            </div>
+
+            <!-- Preview Overlay (Play Button & Thumbnail) -->
+            <div id="vsl-overlay" class="vsl-mockup-overlay">
+              <div class="vsl-play-btn">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8 5v14l11-7z"></path>
+                </svg>
+              </div>
+              <span>Iniciar Demostración Interactiva</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ NUEVO: Sección de Funcionalidades en Barras Verticales Expansibles (Acordeón) -->
+  <section id="features" class="features-section">
+    <div class="container">
+      <div class="section-header">
+        <h3>¿Cómo funciona el extractor en 4 simples pasos?</h3>
+        <p>Consigue una lista depurada de clientes potenciales listos para contactar sin perder tiempo en configuraciones complejas.</p>
+      </div>
+
+      <div class="expanding-panels">
+        <!-- Panel 1: Búsqueda -->
+        <div class="panel">
+          <div class="panel-icon-wrapper">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </div>
+          <div class="panel-content">
+            <h4>Búsqueda automatizada</h4>
+            <p>Introduce palabras clave de rubros comerciales junto a localidades específicas. El robot emula el scroll de Google Maps, superando el límite estándar de resultados en cuestión de minutos.</p>
+            
+            <!-- ✅ NUEVO: Características Detalladas en Viñetas -->
+            <ul class="panel-bullets">
+              <li>
+                <svg class="bullet-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Búsquedas geográficas ilimitadas</span>
+              </li>
+              <li>
+                <svg class="bullet-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Emulación de scroll infinito</span>
+              </li>
+              <li>
+                <svg class="bullet-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Superación de límites de API</span>
+              </li>
+            </ul>
+
+            <!-- Demo Box Map Search -->
+            <div class="panel-demo-box map-demo">
+              <div class="demo-search-bar">
+                <svg style="width: 0.75rem; height: 0.75rem; stroke: currentColor; fill: none; margin-right: 0.25rem;" viewBox="0 0 24 24" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <span>Ferreterias en Caballito...</span>
+              </div>
+              <div class="demo-list-items">
+                <div class="demo-item">
+                  <svg style="width: 0.625rem; height: 0.625rem; stroke: currentColor; fill: none; margin-right: 0.25rem;" viewBox="0 0 24 24" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path></svg>
+                  <span>La Nueva Ferreteria</span>
+                </div>
+                <div class="demo-item">
+                  <svg style="width: 0.625rem; height: 0.625rem; stroke: currentColor; fill: none; margin-right: 0.25rem;" viewBox="0 0 24 24" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path></svg>
+                  <span>Bulonera Ramos Mejía</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Alerta/Filtro -->
+        <div class="panel">
+          <div class="panel-icon-wrapper">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </div>
+          <div class="panel-content">
+            <h4>Filtro inteligente "Sin Web"</h4>
+            <p>El software analiza en tiempo real el dominio web de la ficha de Google. Si el comercio carece de página o está caída, lo clasifica como Lead Calificado de inmediato.</p>
+            
+            <!-- ✅ NUEVO: Características Detalladas en Viñetas -->
+            <ul class="panel-bullets">
+              <li>
+                <svg class="bullet-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Análisis automático de DNS</span>
+              </li>
+              <li>
+                <svg class="bullet-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Detección de sitios caídos</span>
+              </li>
+              <li>
+                <svg class="bullet-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Clasificación por oportunidad</span>
+              </li>
+            </ul>
+
+            <!-- Demo Box Filter -->
+            <div class="panel-demo-box filter-demo">
+              <div class="filter-row has-web">
+                <span>megatlon.com.ar</span>
+                <span class="badge-status has-web">CON WEB</span>
+              </div>
+              <div class="filter-row no-web">
+                <span>deltagym.info (Caído)</span>
+                <span class="badge-status no-web">SIN WEB</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3: Hoja de cálculo -->
+        <div class="panel">
+          <div class="panel-icon-wrapper">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+          </div>
+          <div class="panel-content">
+            <h4>Exportación a Excel limpia</h4>
+            <p>Todos los datos obtenidos se ordenan de forma interna. El sistema aplica algoritmos de deduplicación de registros. Genera archivos XLSX formateados con columnas estructuradas.</p>
+            
+            <!-- ✅ NUEVO: Características Detalladas en Viñetas -->
+            <ul class="panel-bullets">
+              <li>
+                <svg class="bullet-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Deduplicación automática</span>
+              </li>
+              <li>
+                <svg class="bullet-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Auto-ajuste de columnas Excel</span>
+              </li>
+              <li>
+                <svg class="bullet-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Formato listo para CRM</span>
+              </li>
+            </ul>
+
+            <!-- Demo Box Excel -->
+            <div class="panel-demo-box excel-demo">
+              <div class="excel-header-row">
+                <span>Razón Social</span>
+                <span>Teléfono</span>
+                <span>Web</span>
+              </div>
+              <div class="excel-data-row">
+                <span>La Nueva Ferreteria</span>
+                <span>1137281920</span>
+                <span style="color: var(--error-rose); font-weight: bold;">Ninguna</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 4: Contactos -->
+        <div class="panel">
+          <div class="panel-icon-wrapper">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+          </div>
+          <div class="panel-content">
+            <h4>Extracción de contactos</h4>
+            <p>Realiza un raspado inteligente paralelo para extraer WhatsApp verificado, enlaces a perfiles de Instagram, páginas corporativas de Facebook y direcciones físicas de los locales.</p>
+            
+            <!-- ✅ NUEVO: Características Detalladas en Viñetas -->
+            <ul class="panel-bullets">
+              <li>
+                <svg class="bullet-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Raspado cruzado en redes</span>
+              </li>
+              <li>
+                <svg class="bullet-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Detección de WhatsApp activo</span>
+              </li>
+              <li>
+                <svg class="bullet-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Datos unificados por local</span>
+              </li>
+            </ul>
+
+            <!-- Demo Box Contacts -->
+            <div class="panel-demo-box contacts-demo">
+              <div class="contact-progress-item">
+                <span>Raspando redes:</span>
+                <div class="progress-bar-container">
+                  <div class="progress-bar-fill"></div>
+                </div>
+              </div>
+              <div class="contact-details-row">
+                <span>WA: +54 9 11 3728-1920</span>
+                <span style="color: var(--cyan-hover);">@lanueva_ferr</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ NUEVO: Sección de Cierre y Oferta de Precios -->
+  <section id="pricing" class="pricing-section">
+    <div class="container">
+      <div class="section-header">
+        <h3>Comienza a Prospectar Hoy</h3>
+        <p>Una sola inversión para obtener clientes ilimitados de por vida, sin suscripciones ni APIs costosas.</p>
+      </div>
+
+      <div class="pricing-card-wrapper">
+        <!-- Columna Izquierda: Información de Valor -->
+        <div class="pricing-info-column">
+          <h4>¿Qué incluye tu licencia de por vida?</h4>
+          <p class="pricing-info-desc">
+            Obtén acceso inmediato al software extractor de Google Maps y automatiza la generación de leads calificados de forma de por vida.
+          </p>
+
+          <div class="benefit-blocks">
+            <div class="benefit-block">
+              <div class="benefit-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+              </div>
+              <div class="benefit-text">
+                <h5>Extracción a Alta Velocidad</h5>
+                <p>El extractor analiza múltiples ubicaciones en paralelo, simulando comportamiento humano para no ser bloqueado por Google.</p>
+              </div>
+            </div>
+
+            <div class="benefit-block">
+              <div class="benefit-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </div>
+              <div class="benefit-text">
+                <h5>Cero Costos Operativos</h5>
+                <p>Olvídate de pagar suscripciones mensuales o APIs costosas de Google Cloud. El software trabaja directo desde tu PC de forma nativa.</p>
+              </div>
+            </div>
+
+            <div class="benefit-block">
+              <div class="benefit-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+                </svg>
+              </div>
+              <div class="benefit-text">
+                <h5>Actualizaciones de por Vida</h5>
+                <p>Google Maps cambia constantemente. Tu licencia cubre todas las actualizaciones de compatibilidad de forma completamente gratuita.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pricing-trust-seals">
+            <div class="seal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+              <span>Pago 100% Seguro</span>
+            </div>
+            <div class="seal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span>Entrega de Licencia Inmediata</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Tarjeta de Precios Premium -->
+        <div class="pricing-card-column">
+          <div class="pricing-card premium">
+            <div class="pricing-badge">Licencia Permanente</div>
+            <h4>Scrap Web System</h4>
+            
+            <div class="pricing-numbers">
+              <span class="pricing-crossed-large">Antes $80.000 ARS</span>
+              <div class="pricing-current-large">
+                <span class="currency">$</span>
+                <span>40.000</span>
+                <span class="currency-tag">ARS</span>
+              </div>
+              <div class="price-payment-type">Único Pago para Siempre</div>
+            </div>
+
+            <ul class="pricing-features-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>Descarga directa del instalador (.exe para Windows)</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>Clave de Licencia digital segura (bloqueada a 1 PC)</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>Escáner de Google Maps sin límites de búsquedas</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>Extracción automática de WhatsApp e Instagram</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>Exportación limpia y deduplicada a Excel</span>
+              </li>
+            </ul>
+
+            <div>
+              <button class="btn-primary btn-trigger-modal" style="width: 100%;" data-price="40.000" data-plan="Licencia de por Vida">
+                <span>Adquirir Clave de Activación</span>
+                <svg style="width: 1rem; height: 1rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="pricing-card-footer">
+              Transacción 100% segura &bull; Clave Generada al Instante
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ MODIFICADO: Pasarela de Compra Real y Testing (Modal de Transacción) -->
+  <div id="payment-modal" class="payment-modal-overlay">
+    <div class="payment-modal-content">
+      <!-- Header -->
+      <div class="modal-header">
+        <h3>Pasarela de Pago Seguro</h3>
+        <button id="modal-close" class="modal-close-btn">&times;</button>
+      </div>
+
+      <!-- Body -->
+      <div id="modal-body-panel" class="modal-body" style="align-items: stretch; text-align: left;">
+        <div class="modal-body-icon" style="align-self: center;">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="5" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="2" y1="10" x2="22" y2="10"></line>
+          </svg>
+        </div>
+        <p style="text-align: center; font-size: 0.875rem;">
+          Estás adquiriendo la licencia perpetua de <strong id="modal-plan-display">Scrap Web System</strong> por un valor de <strong id="modal-price-display">$40.000 ARS</strong>.
+        </p>
+        
+        <!-- Input de email -->
+        <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem;">
+          <label style="font-size: 0.75rem; font-family: var(--font-mono); color: var(--text-secondary); text-transform: uppercase; font-weight: 700;">Tu Correo de Entrega</label>
+          <input type="email" id="buyer-email" placeholder="ejemplo@correo.com" required style="background-color: var(--bg-darker); border: 1px solid var(--border-color); border-radius: 0.75rem; padding: 0.875rem 1rem; color: var(--text-white); font-family: var(--font-sans); font-size: 0.875rem; width: 100%; box-sizing: border-box; outline: none; transition: var(--transition-smooth);" onfocus="this.style.borderColor='var(--cyan-hover)'" onblur="this.style.borderColor='var(--border-color)'">
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1rem;">
+          <button id="btn-pay-real" class="btn-primary" style="width: 100%; padding: 0.875rem 1.5rem; font-size: 0.875rem; font-weight: 800;">
+            Pagar de verdad con Mercado Pago
+          </button>
+          
+          <button id="btn-simulate" class="btn-outline" style="width: 100%; padding: 0.875rem 1.5rem; font-size: 0.875rem; font-weight: 700; border-color: rgba(6, 182, 212, 0.3); color: var(--cyan-hover); background: transparent; animation: none;">
+            Simular Pago (Modo Prueba)
+          </button>
+        </div>
+      </div>
+
+      <!-- Success Licensing Panel -->
+      <div id="success-view" class="success-view-panel">
+        <div class="success-alert">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span>¡Pago aprobado con éxito!</span>
+        </div>
+        
+        <p class="license-note" style="margin-top: 1rem; font-size: 0.8125rem; color: var(--text-secondary); line-height: 1.6;">
+          Hemos enviado tu clave de activación de por vida e instrucciones de instalación directamente a tu correo electrónico. Por favor, revisa tu bandeja de entrada (y la carpeta de correo no deseado/spam).
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ MODIFICADO: Footer Corporativo de Tres Columnas -->
+  <footer class="main-footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <a href="#" class="logo-wrapper">
+          <img src="icon.ico" class="logo-img" alt="Scrap Web System Logo">
+          <span class="logo-title">Scrap Web System</span>
+        </a>
+        <p class="footer-tagline">
+          Extrae cientos de leads calificados de Google Maps sin APIs de pago ni cuotas mensuales recurrentes.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h5>Navegación</h5>
+        <ul>
+          <li><a href="#features">Características</a></li>
+          <li><a href="#demo">Consola en Vivo</a></li>
+          <li><a href="#pricing">Precios</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-legal-notice">
+        <h5>Aviso Importante</h5>
+        <p>
+          Este software es una herramienta independiente desarrollada para optimizar la prospección web local. No está afiliado, patrocinado, respaldado ni asociado de ninguna manera con Google Inc. ni sus servicios.
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-container">
+        <p class="copyright">Scrap Web System &copy; 2026 // Prospección Web Local de Alta Velocidad</p>
+        <div class="footer-terms">
+          <span>Licencia de por Vida</span>
+          <span>Soporte Técnico</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts del Lado del Cliente -->
+  <script>
+    // URL base de la API backend de licenciamiento
+    const BACKEND_URL = 'http://localhost:3005';
+
+    // --- Lógica del Modal de Pago ---
+    const modal = document.getElementById('payment-modal');
+    const modalClose = document.getElementById('modal-close');
+    const btnSimulate = document.getElementById('btn-simulate');
+    const btnPayReal = document.getElementById('btn-pay-real');
+    const successView = document.getElementById('success-view');
+    const modalBodyPanel = document.getElementById('modal-body-panel');
+    const buyerEmailInput = document.getElementById('buyer-email');
+    const modalPlanDisplay = document.getElementById('modal-plan-display');
+    const modalPriceDisplay = document.getElementById('modal-price-display');
+
+    // Vincular todos los botones que activan el modal
+    document.querySelectorAll('.btn-trigger-modal').forEach(button => {
+      button.addEventListener('click', () => {
+        // Obtener el plan y precio de los atributos data
+        const planName = button.getAttribute('data-plan') || 'Licencia de por Vida';
+        const planPrice = button.getAttribute('data-price') || '40.000';
+
+        // Reset modal states before opening
+        successView.classList.remove('active');
+        modalBodyPanel.style.display = 'flex';
+        buyerEmailInput.value = '';
+        
+        btnSimulate.disabled = false;
+        btnSimulate.textContent = 'Simular Pago (Modo Prueba)';
+        btnPayReal.disabled = false;
+        btnPayReal.textContent = 'Pagar de verdad con Mercado Pago';
+        
+        // Actualizar el texto del modal dinámicamente
+        if (modalPlanDisplay) modalPlanDisplay.textContent = planName;
+        if (modalPriceDisplay) modalPriceDisplay.textContent = `$${planPrice} ARS`;
+
+        // Almacenar el plan y precio actual en el botón para recuperarlo al simular
+        btnSimulate.setAttribute('data-current-price', planPrice);
+        btnSimulate.setAttribute('data-current-plan', planName);
+        btnPayReal.setAttribute('data-current-price', planPrice);
+        btnPayReal.setAttribute('data-current-plan', planName);
+
+        modal.classList.add('active');
+      });
+    });
+
+    // Cerrar modal
+    const closeModal = () => {
+      modal.classList.remove('active');
+    };
+
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+
+    // Realizar pago real vía Mercado Pago
+    btnPayReal.addEventListener('click', () => {
+      const email = buyerEmailInput.value.trim();
+      const currentPlan = btnPayReal.getAttribute('data-current-plan') || 'Licencia de por Vida';
+      
+      if (!email || !email.includes('@')) {
+        alert('Por favor ingresa un correo electrónico válido para recibir tu clave de licencia.');
+        buyerEmailInput.focus();
+        return;
+      }
+
+      btnPayReal.disabled = true;
+      btnPayReal.textContent = 'Creando sesión segura de Mercado Pago...';
+
+      fetch(`${BACKEND_URL}/api/create-preference`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email, plan: currentPlan })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success && data.init_point) {
+          // Redirigir al usuario al Checkout Pro de Mercado Pago
+          window.location.href = data.init_point;
+        } else {
+          alert('Error al generar la pasarela de pago seguro. Asegúrate de que el servidor backend esté corriendo.');
+          btnPayReal.disabled = false;
+          btnPayReal.textContent = 'Pagar de verdad con Mercado Pago';
+        }
+      })
+      .catch(err => {
+        console.error(err);
+        alert('No se pudo conectar con el servidor de licenciamiento en http://localhost:3005. Por favor, asegúrate de que el servidor backend esté encendido.');
+        btnPayReal.disabled = false;
+        btnPayReal.textContent = 'Pagar de verdad con Mercado Pago';
+      });
+    });
+
+    // Simular el pago procesado vía webhook del servidor
+    btnSimulate.addEventListener('click', () => {
+      const email = buyerEmailInput.value.trim();
+      
+      if (!email || !email.includes('@')) {
+        alert('Por favor ingresa un correo electrónico de prueba válido.');
+        buyerEmailInput.focus();
+        return;
+      }
+
+      btnSimulate.disabled = true;
+      btnSimulate.textContent = 'Procesando pago de prueba...';
+      
+      fetch(`${BACKEND_URL}/api/simulate-webhook`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          // Ocultar sección de pago y mostrar éxito
+          modalBodyPanel.style.display = 'none';
+          successView.classList.add('active');
+        } else {
+          alert('Error en la simulación: ' + (data.error || 'Intenta nuevamente'));
+          btnSimulate.disabled = false;
+          btnSimulate.textContent = 'Simular Pago (Modo Prueba)';
+        }
+      })
+      .catch(err => {
+        console.error(err);
+        alert('No se pudo conectar con el servidor de licenciamiento en http://localhost:3005 para procesar la simulación.');
+        btnSimulate.disabled = false;
+        btnSimulate.textContent = 'Simular Pago (Modo Prueba)';
+      });
+    });
+
+    // Escuchar el retorno del pago exitoso real
+    window.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const paymentStatus = urlParams.get('payment');
+      
+      if (paymentStatus === 'success') {
+        // Resetear y mostrar el modal en estado de éxito absoluto
+        successView.classList.add('active');
+        modalBodyPanel.style.display = 'none';
+        modal.classList.add('active');
+      } else if (paymentStatus === 'failure') {
+        alert('El pago a través de Mercado Pago no pudo procesarse. Por favor, intenta de nuevo.');
+      }
+    });
+
+    // --- Lógica de la Consola de Simulación Interactiva (VSL) ---
+    const vslOverlay = document.getElementById('vsl-overlay');
+    const terminalScreen = document.getElementById('terminal-screen');
+    
+    const logs = [
+      { text: "[SISTEMA] Iniciando motor de prospección v1.0.0...", color: "#818cf8" },
+      { text: "[SISTEMA] Cargando componentes de automatización...", color: "#818cf8" },
+      { text: "[SISTEMA] Verificando licencia UUID bloqueada por hardware... [OK]", color: "#10b981" },
+      { text: "[CHROMIUM] Levantando navegador virtualizado (Modo Invisible)...", color: "#94a3b8" },
+      { text: "[GOOGLE MAPS] Conectando a servicios de mapas locales...", color: "#94a3b8" },
+      { text: "[BÚSQUEDA] Criterio iniciado: 'Gimnasios en Villa Luro'", color: "#06b6d4" },
+      { text: "[BÚSQUEDA] Analizando resultados de búsqueda en cuadrícula...", color: "#06b6d4" },
+      { text: "⏳ Esperando carga completa de resultados (Scroll automático)...", color: "#6b7280" },
+      { text: "👉 [1/15] Escaneando local comercial: 'Iron Gym Villa Luro'...", color: "#ffffff" },
+      { text: "   [ANÁLISIS] Comprobando cabeceras y DNS de página web...", color: "#94a3b8" },
+      { text: "🎯 [DETECTADO SIN WEB] 'Iron Gym Villa Luro' no tiene sitio web activo.", color: "#06b6d4", bg: "rgba(6, 182, 212, 0.1)", border: "1px solid rgba(6, 182, 212, 0.2)" },
+      { text: "   [EXTRACCIÓN] WhatsApp: +54 11 3728-1920 | Instagram: @irongym_luro", color: "#06b6d4" },
+      { text: "   [CRM] Fila inyectada correctamente en leads_sin_web.xlsx", color: "#10b981" },
+      { text: "👉 [2/15] Escaneando local comercial: 'Megatlon Villa Luro'...", color: "#ffffff" },
+      { text: "   [ANÁLISIS] Comprobando cabeceras y DNS de página web...", color: "#94a3b8" },
+      { text: "   [IGNORADO] 'Megatlon' ya posee sitio web activo (megatlon.com.ar). Saltando...", color: "#e11d48" },
+      { text: "👉 [3/15] Escaneando local comercial: 'Ferretería Liniers Center'...", color: "#ffffff" },
+      { text: "   [ANÁLISIS] Comprobando cabeceras y DNS de página web...", color: "#94a3b8" },
+      { text: "🎯 [DETECTADO SIN WEB] 'Ferretería Liniers' no tiene sitio web activo.", color: "#06b6d4", bg: "rgba(6, 182, 212, 0.1)", border: "1px solid rgba(6, 182, 212, 0.2)" },
+      { text: "   [EXTRACCIÓN] Teléfono: +54 11 4641-0982 | Ubicación: Yerbal 5800", color: "#06b6d4" },
+      { text: "   [CRM] Registro limpio guardado y deduplicado en Excel.", color: "#10b981" },
+      { text: "👉 [4/15] Escaneando local comercial: 'Estudio Pilates Harmony'...", color: "#ffffff" },
+      { text: "   [ANÁLISIS] Comprobando cabeceras y DNS de página web...", color: "#94a3b8" },
+      { text: "🎯 [DETECTADO SIN WEB] 'Pilates Harmony' no tiene sitio web activo.", color: "#06b6d4", bg: "rgba(6, 182, 212, 0.1)", border: "1px solid rgba(6, 182, 212, 0.2)" },
+      { text: "   [EXTRACCIÓN] WhatsApp: +54 11 2894-3310 | Instagram: @harmony_pilates", color: "#06b6d4" },
+      { text: "   [CRM] Datos inyectados en la planilla leads_sin_web.xlsx", color: "#10b981" },
+      { text: "[SISTEMA] Escaneo finalizado. 3 leads calificados sin web detectados de 4 analizados.", color: "#818cf8" },
+      { text: "[SISTEMA] Archivo Excel compilado con formato profesional. Proceso cerrado.", color: "#10b981" }
+    ];
+
+    vslOverlay.addEventListener('click', () => {
+      // Ocultar el overlay
+      vslOverlay.style.opacity = '0';
+      vslOverlay.style.pointerEvents = 'none';
+      
+      // Limpiar terminal y comenzar simulación de tipeo
+      terminalScreen.innerHTML = "";
+      
+      let logIndex = 0;
+      
+      const printNextLog = () => {
+        if (logIndex < logs.length) {
+          const log = logs[logIndex];
+          const div = document.createElement('div');
+          div.style.color = log.color;
+          div.style.padding = '0.25rem 0.5rem';
+          div.style.borderRadius = '0.375rem';
+          
+          if (log.bg) div.style.backgroundColor = log.bg;
+          if (log.border) div.style.border = log.border;
+          
+          div.textContent = log.text;
+          terminalScreen.appendChild(div);
+          
+          // Scroll automático hacia abajo
+          terminalScreen.scrollTop = terminalScreen.scrollHeight;
+          
+          logIndex++;
+          // Tiempos de espera variables para simular procesamiento real
+          const delay = log.text.startsWith('👉') ? 1200 : log.text.includes('⏳') ? 1800 : 600;
+          setTimeout(printNextLog, delay);
+        } else {
+          // Volver a mostrar el overlay para reiniciar la demostración después de 4 segundos
+          setTimeout(() => {
+            vslOverlay.style.opacity = '1';
+            vslOverlay.style.pointerEvents = 'auto';
+            terminalScreen.innerHTML = '<div style="color: #6b7280; font-style: italic;">Haz clic en el botón de reproducción para ver el software escaneando Google Maps en tiempo real...</div>';
+          }, 4000);
+        }
+      };
+      
+      // Iniciar el ciclo de logs con un breve retraso
+      setTimeout(printNextLog, 300);
+    });
+  </script>
+</body>
+</html>

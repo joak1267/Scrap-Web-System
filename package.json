@@ -1,0 +1,43 @@
+{
+  "name": "scrap-web-system",
+  "version": "1.0.0",
+  "description": "Sistema de Prospección y Scraping en Google Maps",
+  "main": "main.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "electron .",
+    "build:frontend": "cd frontend && npm run build",
+    "dist": "npm run build:frontend && electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^30.0.1",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.sws.scrapwebsystem",
+    "productName": "Scrap Web System",
+    "win": {
+      "target": "portable",
+      "icon": "frontend/public/logo.png"
+    },
+    "directories": {
+      "output": "dist-electron"
+    },
+    "extraResources": [
+      {
+        "from": "../scraping pyton/dist/buscador_prospectos.exe",
+        "to": "buscador_prospectos.exe"
+      },
+      {
+        "from": "../scraping pyton/leads_sin_web.xlsx",
+        "to": "leads_sin_web.xlsx"
+      }
+    ],
+    "files": [
+      "main.js",
+      "preload.js",
+      "backend/**/*",
+      "frontend/dist/**/*"
+    ]
+  }
+}
