@@ -3,175 +3,209 @@ import path from 'path';
 import fs from 'fs';
 
 /**
- * Ejecuta el script de Python buscador_prospectos.py en segundo plano,
- * captura sus logs en tiempo real y los envía al cliente mediante SSE.
- *
- * @param {Array<string>} keywordsList - Criterios de búsqueda en Google Maps.
- * @param {number} limit - Límite de locales a escanear en cada búsqueda.
- * @param {Function} onProgress - Callback SSE para logs en tiempo real.
- * @param {Object} sessionState - Control de detención manual ({ aborted: false }).
- * @returns {Promise<Array<Object>>} - Leads vacíos (guardado local directo en Excel).
+ * Resuelve de forma determinística el ejecutable, argumentos, CWD y ruta del Excel
+ * tanto en desarrollo como en paquete portable de Electron (sin rutas personales hardcodeadas).
  */
-export const analyzeCompanyWebsites = async (keywordsList, limit, onProgress = () => {}, sessionState = { aborted: false }) => {
+export function resolveScraperExecution({
+  env = process.env,
+  resourcesPath = process.resourcesPath,
+  existsSync = fs.existsSync,
+  keyword,
+  targetLimit,
+}) {
+  const scraperDir = env.SCRAPER_DIR || path.resolve(process.cwd(), '..', 'scraping pyton');
+  const devPythonPath = env.SCRAPER_PYTHON_PATH || path.join(scraperDir, 'venv', 'Scripts', 'python.exe');
+  const devScriptPath = env.SCRAPER_SCRIPT_PATH || path.join(scraperDir, 'buscador_prospectos.py');
+  const localExePath = env.SCRAPER_EXE_PATH || path.join(scraperDir, 'dist', 'buscador_prospectos.exe');
+  const devExcelPath = env.OUTPUT_EXCEL_PATH || path.join(scraperDir, 'leads_sin_web.xlsx');
+
+  const isPackaged = resourcesPath !== undefined && !env.npm_lifecycle_event;
+
+  let exePath = devPythonPath;
+  let execCwd = scraperDir;
+  let excelPath = devExcelPath;
+  let isCompiledBinary = false;
+
+  if (isPackaged) {
+    const prodExePath = path.join(resourcesPath, 'buscador_prospectos.exe');
+    if (existsSync(prodExePath)) {
+      exePath = prodExePath;
+      execCwd = resourcesPath;
+      isCompiledBinary = true;
+
+      const userHome = env.USERPROFILE || env.HOMEPATH || env.HOME || resourcesPath;
+      excelPath = env.OUTPUT_EXCEL_PATH || path.join(userHome, 'Documents', 'leads_sin_web.xlsx');
+    }
+  } else if (existsSync(localExePath)) {
+    exePath = localExePath;
+    execCwd = path.dirname(localExePath);
+    isCompiledBinary = true;
+  }
+
+  const spawnArgs = isCompiledBinary
+    ? [keyword, targetLimit]
+    : ['-u', devScriptPath, keyword, targetLimit];
+
+  return {
+    isPackaged,
+    isCompiledBinary,
+    exePath,
+    execCwd,
+    excelPath,
+    spawnArgs,
+  };
+}
+
+/**
+ * Ejecuta el script de Python / binario compilado buscador_prospectos en segundo plano,
+ * captura sus logs en tiempo real y los envía al cliente mediante SSE.
+ */
+export const analyzeCompanyWebsites = async (
+  keywordsList,
+  limit,
+  onProgress = () => {},
+  sessionState = { aborted: false }
+) => {
   if (!keywordsList || !Array.isArray(keywordsList) || keywordsList.length === 0) {
     return [];
   }
 
-  onProgress({ type: 'log', message: '[SISTEMA] Iniciando prospección optimizada en Google Maps desde la interfaz...' });
+  onProgress({
+    type: 'log',
+    message: '[SISTEMA] Iniciando prospección optimizada en Google Maps desde la interfaz...',
+  });
 
   const results = [];
   let totalLeadsCount = 0;
   const targetLimit = limit ? String(limit) : '15';
-
-  // Configuración de rutas adaptativa (producción vs desarrollo)
-  const devPythonPath = 'C:\\Users\\soyto.JOAQUIN2206\\OneDrive\\Desktop\\Proyectos\\scraping pyton\\venv\\Scripts\\python.exe';
-  const devScriptPath = 'C:\\Users\\soyto.JOAQUIN2206\\OneDrive\\Desktop\\Proyectos\\scraping pyton\\buscador_prospectos.py';
-  const devCwd = 'C:\\Users\\soyto.JOAQUIN2206\\OneDrive\\Desktop\\Proyectos\\scraping pyton';
-  const devExcelPath = 'C:\\Users\\soyto.JOAQUIN2206\\OneDrive\\Desktop\\Proyectos\\scraping pyton\\leads_sin_web.xlsx';
-
-  const localExePath = 'C:\\Users\\soyto.JOAQUIN2206\\OneDrive\\Desktop\\Proyectos\\scraping pyton\\dist\\buscador_prospectos.exe';
-  
-  let exePath = devPythonPath;
-  let spawnArgs = [];
-  let execCwd = devCwd;
-  let excelPath = devExcelPath;
-
-  // Verificamos si estamos corriendo empaquetados en Electron
-  const isPackaged = process.resourcesPath !== undefined && !process.env.npm_lifecycle_event;
-
-  if (isPackaged) {
-    // Rutas de producción en el paquete portable de Electron
-    const prodExePath = path.join(process.resourcesPath, 'buscador_prospectos.exe');
-    if (fs.existsSync(prodExePath)) {
-      exePath = prodExePath;
-      execCwd = process.resourcesPath;
-      
-      // Guardamos el Excel final en la carpeta de Documentos del usuario en Windows
-      const userHome = process.env.USERPROFILE || process.env.HOMEPATH || process.env.HOME;
-      excelPath = path.join(userHome, 'Documents', 'leads_sin_web.xlsx');
-      
-      // Si la plantilla de Excel no existe en Documentos, la copiamos desde el recurso empaquetado
-      const templateExcelPath = path.join(process.resourcesPath, 'leads_sin_web.xlsx');
-      if (!fs.existsSync(excelPath) && fs.existsSync(templateExcelPath)) {
-        try {
-          fs.copyFileSync(templateExcelPath, excelPath);
-        } catch (copyErr) {
-          console.error("[SISTEMA] Error copiando plantilla Excel a Documentos:", copyErr);
-          excelPath = templateExcelPath;
-        }
-      }
-      console.log(`[SISTEMA] Modo Producción Activo: ExePath=${exePath}, ExcelPath=${excelPath}`);
-    } else {
-      console.error("[SISTEMA] Binario de producción no encontrado en resources.");
-    }
-  } else if (fs.existsSync(localExePath)) {
-    // Si estamos en desarrollo pero existe el exe compilado
-    exePath = localExePath;
-    execCwd = path.dirname(localExePath);
-    console.log(`[SISTEMA] Modo Desarrollo - Usando binario compilado: ${exePath}`);
-  } else {
-    console.log(`[SISTEMA] Modo Desarrollo - Usando entorno de desarrollo: ${devPythonPath}`);
-  }
+  let lastExcelPath = '';
 
   try {
     for (let i = 0; i < keywordsList.length; i++) {
       const keyword = keywordsList[i];
 
       if (sessionState.aborted) {
-        onProgress({ type: 'log', message: '[SISTEMA] Búsqueda detenida manualmente.', status: 'stopped' });
+        onProgress({
+          type: 'log',
+          message: '[SISTEMA] Búsqueda detenida manualmente.',
+          status: 'stopped',
+        });
         return results;
       }
 
-      onProgress({ type: 'log', message: `🔍 [${i + 1}/${keywordsList.length}] Consultando Google Maps para: "${keyword}" (Límite: ${targetLimit})` });
+      const execConfig = resolveScraperExecution({ keyword, targetLimit });
+      lastExcelPath = execConfig.excelPath;
 
-      // Definir argumentos según estemos usando el exe o el script de Python
-      if (exePath === localExePath) {
-        spawnArgs = [keyword, targetLimit];
-      } else {
-        spawnArgs = ['-u', devScriptPath, keyword, targetLimit];
+      if (execConfig.isPackaged) {
+        const templateExcelPath = path.join(process.resourcesPath, 'leads_sin_web.xlsx');
+        if (!fs.existsSync(execConfig.excelPath) && fs.existsSync(templateExcelPath)) {
+          try {
+            fs.copyFileSync(templateExcelPath, execConfig.excelPath);
+          } catch (copyErr) {
+            console.error('[SISTEMA] Error copiando plantilla Excel a Documentos:', copyErr);
+            lastExcelPath = templateExcelPath;
+          }
+        }
       }
 
-      // Ejecutamos el script y esperamos que finalice el lote de esa keyword
-      await new Promise((resolve, reject) => {
-        const process = spawn(exePath, spawnArgs, { cwd: execCwd });
-        
-        let stdoutBuffer = "";
+      onProgress({
+        type: 'log',
+        message: `🔍 [${i + 1}/${keywordsList.length}] Consultando Google Maps para: "${keyword}" (Límite: ${targetLimit})`,
+      });
 
-        process.stdout.on('data', (data) => {
+      await new Promise((resolve, reject) => {
+        const childProc = spawn(execConfig.exePath, execConfig.spawnArgs, {
+          cwd: execConfig.execCwd,
+          env: {
+            ...process.env,
+            OUTPUT_EXCEL_PATH: lastExcelPath,
+          },
+        });
+
+        let stdoutBuffer = '';
+
+        const abortInterval = setInterval(() => {
+          if (sessionState.aborted) {
+            childProc.kill();
+            clearInterval(abortInterval);
+            resolve();
+          }
+        }, 500);
+
+        const cleanup = () => clearInterval(abortInterval);
+
+        childProc.stdout.on('data', (data) => {
           stdoutBuffer += data.toString();
           const lines = stdoutBuffer.split('\n');
-          stdoutBuffer = lines.pop();
+          stdoutBuffer = lines.pop() ?? '';
 
           for (const line of lines) {
             const cleanLine = line.trim();
             if (!cleanLine) continue;
 
-            if (cleanLine.includes("[OBJETIVO SIN WEB]")) {
+            if (cleanLine.includes('[OBJETIVO SIN WEB]')) {
               totalLeadsCount++;
               onProgress({
                 type: 'log',
                 message: cleanLine,
-                leadsCount: totalLeadsCount
+                leadsCount: totalLeadsCount,
               });
             } else {
               onProgress({
                 type: 'log',
-                message: cleanLine
+                message: cleanLine,
               });
             }
           }
         });
 
-        process.stderr.on('data', (data) => {
+        childProc.stderr.on('data', (data) => {
           const errLine = data.toString().trim();
           if (errLine) {
             onProgress({ type: 'log', message: `[PYTHON-ERR] ${errLine}` });
           }
         });
 
-        process.on('error', (err) => {
-          onProgress({ type: 'log', message: `[ERROR-SISTEMA] Error al iniciar proceso Python: ${err.message}` });
+        childProc.on('error', (err) => {
+          cleanup();
+          onProgress({
+            type: 'log',
+            message: `[ERROR-SISTEMA] Error al iniciar proceso Python: ${err.message}`,
+          });
           reject(err);
         });
 
-        process.on('close', (code) => {
-          onProgress({ type: 'log', message: `🎯 Criterio "${keyword}" completado con éxito (código de salida ${code}).` });
+        childProc.on('close', (code) => {
+          cleanup();
+          onProgress({
+            type: 'log',
+            message: `🎯 Criterio "${keyword}" completado con éxito (código de salida ${code}).`,
+          });
           resolve();
         });
-        
-        const abortInterval = setInterval(() => {
-          if (sessionState.aborted) {
-            process.kill();
-            clearInterval(abortInterval);
-            resolve();
-          }
-        }, 500);
       });
     }
 
-    // ✅ Éxito completo
-    onProgress({ 
-      type: 'log', 
-      message: '🏁 Prospección finalizada. Todos los leads sin web válidos fueron inyectados en la planilla \'leads_sin_web.xlsx\'.',
-      status: 'finished',
-      leadsCount: totalLeadsCount
-    });
-
-    // Abrir automáticamente la planilla de Excel en Windows
-    exec(`start "" "${excelPath}"`, (err) => {
-      if (err) {
-        console.error("[SISTEMA] No se pudo abrir 'leads_sin_web.xlsx' automáticamente:", err.message);
-      } else {
-        console.log("[SISTEMA] Planilla de Excel abierta automáticamente.");
-      }
-    });
-  } catch (error) {
     onProgress({
       type: 'log',
-      message: `❌ Error durante el escaneo: ${error.message}`,
+      message:
+        "🏁 Prospección finalizada. Todos los leads sin web válidos fueron inyectados en la planilla 'leads_sin_web.xlsx'.",
       status: 'finished',
-      leadsCount: totalLeadsCount
+      leadsCount: totalLeadsCount,
     });
+
+    if (lastExcelPath && fs.existsSync(lastExcelPath)) {
+      exec(`start "" "${lastExcelPath}"`);
+    }
+
+    return results;
+  } catch (error) {
+    console.error('[SISTEMA] Error en analyzeCompanyWebsites:', error);
+    onProgress({
+      type: 'log',
+      message: `[ERROR-CRITICO] ${error.message}`,
+      status: 'error',
+    });
+    throw error;
   }
-  return results;
 };
