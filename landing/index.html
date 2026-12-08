@@ -145,26 +145,39 @@
       <div class="showcase-layout">
         <!-- Connected Vertical Stepper with Animated Line -->
         <div class="step-rail" id="step-rail">
+          <div class="step-rail-track" id="rail-track"></div>
           <div class="step-rail-progress" id="rail-progress"></div>
 
-          <button class="rail-step is-active" type="button" data-num="1" data-step="0">
-            <h3>Cargás rubro y localidad</h3>
-            <p>Escribís los comercios y zonas que querés explorar junto con el límite por corrida.</p>
+          <button class="rail-step is-active" type="button" data-step="0">
+            <span class="rail-step-dot">1</span>
+            <div class="rail-step-card">
+              <h3>Cargás rubro y localidad</h3>
+              <p>Escribís los comercios y zonas que querés explorar junto con el límite por corrida.</p>
+            </div>
           </button>
 
-          <button class="rail-step" type="button" data-num="2" data-step="1">
-            <h3>Exploración automática en Maps</h3>
-            <p>El navegador inteligente recorre las fichas comerciales de la zona simulando lectura real.</p>
+          <button class="rail-step" type="button" data-step="1">
+            <span class="rail-step-dot">2</span>
+            <div class="rail-step-card">
+              <h3>Exploración automática en Maps</h3>
+              <p>El navegador inteligente recorre las fichas comerciales de la zona simulando lectura real.</p>
+            </div>
           </button>
 
-          <button class="rail-step" type="button" data-num="3" data-step="2">
-            <h3>Descarta empresas que ya tienen web</h3>
-            <p>Filtra automáticamente sitios activos y conserva solo negocios sin web y sin duplicar.</p>
+          <button class="rail-step" type="button" data-step="2">
+            <span class="rail-step-dot">3</span>
+            <div class="rail-step-card">
+              <h3>Descarta empresas que ya tienen web</h3>
+              <p>Filtra automáticamente sitios activos y conserva solo negocios sin web y sin duplicar.</p>
+            </div>
           </button>
 
-          <button class="rail-step" type="button" data-num="4" data-step="3">
-            <h3>Exportación a Excel y Google Sheets</h3>
-            <p>Genera tu planilla ordenada con enlaces directos lista para empezar a contactar clientes.</p>
+          <button class="rail-step" type="button" data-step="3">
+            <span class="rail-step-dot">4</span>
+            <div class="rail-step-card">
+              <h3>Exportación a Excel y Google Sheets</h3>
+              <p>Genera tu planilla ordenada con enlaces directos lista para empezar a contactar clientes.</p>
+            </div>
           </button>
         </div>
 
@@ -611,7 +624,10 @@
     });
 
     // Connected Vertical Stepper + Synchronized Auto-Playing Motion Stage
+    const stepRail = document.getElementById('step-rail');
     const railSteps = document.querySelectorAll('.rail-step');
+    const railDots = document.querySelectorAll('.rail-step-dot');
+    const railTrack = document.getElementById('rail-track');
     const railProgress = document.getElementById('rail-progress');
     const motionScenes = document.querySelectorAll('.motion-scene');
     const motionDots = document.querySelectorAll('.motion-dot-btn');
@@ -626,13 +642,33 @@
       'ESCENA 3/4 · DESCARTE INTELIGENTE SIN WEB',
       'ESCENA 4/4 · EXPORTACIÓN EXCEL & GOOGLE SHEETS'
     ];
-    const progressHeights = ['0%', '33%', '66%', '100%'];
     const typingQueries = ['Gimnasios en Villa Luro', 'Ferreterías en Caballito', 'Estéticas en Palermo'];
 
     let activeMotionIdx = 0;
     let isPlayingMotion = true;
     let motionTimer = null;
     let typingQueryIdx = 0;
+
+    function updateRailGeometry(idx) {
+      if (!stepRail || railDots.length < 2) return;
+      const railRect = stepRail.getBoundingClientRect();
+      const firstRect = railDots[0].getBoundingClientRect();
+      const lastRect = railDots[railDots.length - 1].getBoundingClientRect();
+      const activeRect = railDots[idx].getBoundingClientRect();
+
+      const startY = firstRect.top + firstRect.height / 2 - railRect.top;
+      const endY = lastRect.top + lastRect.height / 2 - railRect.top;
+      const activeY = activeRect.top + activeRect.height / 2 - railRect.top;
+
+      if (railTrack) {
+        railTrack.style.top = `${startY}px`;
+        railTrack.style.height = `${Math.max(0, endY - startY)}px`;
+      }
+      if (railProgress) {
+        railProgress.style.top = `${startY}px`;
+        railProgress.style.height = `${Math.max(0, activeY - startY)}px`;
+      }
+    }
 
     function setMotionStep(idx) {
       activeMotionIdx = idx;
@@ -641,7 +677,7 @@
         step.classList.toggle('is-active', i === idx);
         step.classList.toggle('is-passed', i < idx);
       });
-      if (railProgress) railProgress.style.height = progressHeights[idx];
+      updateRailGeometry(idx);
 
       motionScenes.forEach((scene, i) => scene.classList.toggle('is-active', i === idx));
       motionDots.forEach((dot, i) => dot.classList.toggle('is-active', i === idx));
@@ -684,6 +720,8 @@
       });
     }
 
+    window.addEventListener('resize', () => updateRailGeometry(activeMotionIdx));
+    window.addEventListener('load', () => updateRailGeometry(activeMotionIdx));
     setMotionStep(0);
     startMotionLoop();
 
@@ -770,9 +808,9 @@
       } else if (activeView === 'logs') {
         wbContent.innerHTML = `
           <div class="wb-terminal">
-            <div style="color:#71717A">[SISTEMA] Iniciando exploración comercial</div>
+            <div style="color:#E4E4E7">[SISTEMA] Iniciando exploración comercial</div>
             <div style="color:#3ECF8E">Criterio: '${niche} en ${zone}'</div>
-            <div style="color:#A1A1AA">Verificando comercios sin sitio web activo...</div>
+            <div style="color:#FFFFFF">Verificando comercios sin sitio web activo...</div>
             ${records.map((r, i) => `
               <div style="color:#F59E0B">🎯 [${i + 1}/3 SIN WEB] ${r.Nombre} · Tel: ${r.Telefono} · ${r.Instagram}</div>
             `).join('')}
