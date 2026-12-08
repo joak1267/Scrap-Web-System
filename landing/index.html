@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Scrap Web System — Prospección en Google Maps y Exportación Excel</title>
-  <meta name="description" content="Software Windows en Electron y Playwright para detectar comercios en Google Maps que no tienen sitio web y exportar sus datos de contacto a Excel y Google Sheets.">
+  <meta name="description" content="Software comercial para Windows que detecta comercios en Google Maps sin sitio web y exporta sus contactos directo a Excel y Google Sheets.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,31 +14,29 @@
   <link rel="icon" type="image/x-icon" href="icon.ico">
 </head>
 <body>
+  <div class="maps-backdrop" aria-hidden="true"></div>
+  <div class="maps-vignette" aria-hidden="true"></div>
+
   <!-- Sticky Cloud Navbar -->
   <header class="site-nav">
     <div class="container nav-inner">
       <div class="nav-left">
         <a href="#inicio" class="brand-lockup">
           <img src="logo-scrap.svg" class="brand-emblem" alt="Scrap Web System">
-          <span class="brand-wordmark">
-            ScrapWeb <span class="brand-wordmark-tag">SYSTEM</span>
-          </span>
+          <span class="brand-wordmark">Scrap Web <span>System</span></span>
         </a>
 
         <nav class="nav-links" aria-label="Navegación principal">
           <a href="#workbench">Demo en Vivo</a>
-          <a href="#capacidades">Capacidades</a>
           <a href="#flujo">Cómo Funciona</a>
-          <a href="docs.html">Documentación</a>
+          <a href="#capacidades">Capacidades</a>
           <a href="#licencia">Licencia</a>
+          <a href="docs.html">Guía y Términos</a>
         </nav>
       </div>
 
       <div class="nav-actions">
-        <a href="https://github.com/joak1267/Scrap-Web-System" target="_blank" rel="noopener noreferrer" class="btn btn-link-muted">
-          GitHub
-        </a>
-        <a href="docs.html" class="btn btn-ghost">Guía de Uso</a>
+        <a href="docs.html#terminos" class="btn btn-ghost">Términos de Uso</a>
         <button class="btn btn-emerald btn-trigger-modal" data-price="40.000" data-plan="Licencia Perpetua Windows">
           Obtener Licencia
         </button>
@@ -56,47 +54,44 @@
 
   <nav id="mobile-menu" class="mobile-menu" aria-label="Menú móvil">
     <a href="#workbench">Demo en Vivo</a>
-    <a href="#capacidades">Capacidades</a>
     <a href="#flujo">Cómo Funciona</a>
-    <a href="docs.html">Documentación de Uso</a>
+    <a href="#capacidades">Capacidades</a>
     <a href="#licencia">Licencia</a>
+    <a href="docs.html">Guía y Términos</a>
     <button class="btn btn-emerald btn-trigger-modal" style="margin-top: 0.4rem;" data-price="40.000" data-plan="Licencia Perpetua Windows">
       Obtener Licencia ($40.000 ARS)
     </button>
   </nav>
 
-  <!-- Centered Cloud Hero -->
+  <!-- Centered Hero -->
   <section id="inicio" class="hero-section">
-    <div class="hero-ambient-glow" aria-hidden="true"></div>
-    <div class="container hero-inner">
-      <span class="eyebrow-pill">Windows Desktop · Electron + Playwright + OpenPyXL</span>
-
+    <div class="container">
       <h1 class="hero-title">
         Prospectá en Google Maps
         <span class="accent">Exportá en Excel sin APIs</span>
       </h1>
 
       <p class="hero-subtitle">
-        Software de escritorio que detecta <strong>comercios reales sin sitio web</strong>, recupera su teléfono, Instagram y Facebook, y genera una planilla <strong><code>leads_sin_web.xlsx</code> deduplicada</strong> desde tu computadora.
+        Software de escritorio para Windows que detecta <strong>comercios reales sin sitio web</strong>, recopila teléfono, Instagram y Facebook y los ordena en una planilla <strong>Excel sin duplicados</strong> lista para vender.
       </p>
 
       <div class="hero-cta-row">
         <button id="hero-run-btn" class="btn btn-emerald" type="button">
-          Probar Extractor en Vivo
+          Probar Simulación en Vivo
         </button>
-        <a href="docs.html" class="btn btn-ghost">
-          Ver Documentación
+        <a href="#licencia" class="btn btn-ghost">
+          Ver Licencia Perpetua
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Interactive Cloud Workbench (Table Editor / SSE Stream / Google Sheets Batch) -->
+  <!-- Interactive Cloud Workbench -->
   <section id="workbench" class="workbench-section">
     <div class="container">
       <div class="workbench-tabs-row" role="tablist" aria-label="Vistas del sistema">
-        <button class="wb-tab-btn active" data-view="table" role="tab" aria-selected="true">Tabla Excel (7 Columnas)</button>
-        <button class="wb-tab-btn" data-view="logs" role="tab" aria-selected="false">Consola SSE en Vivo</button>
+        <button class="wb-tab-btn active" data-view="table" role="tab" aria-selected="true">Tabla Excel Limpia</button>
+        <button class="wb-tab-btn" data-view="logs" role="tab" aria-selected="false">Actividad en Tiempo Real</button>
         <button class="wb-tab-btn" data-view="json" role="tab" aria-selected="false">Sincronización Google Sheets</button>
       </div>
 
@@ -131,79 +126,178 @@
 
         <div id="wb-toast" class="wb-toast">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3ECF8E" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          <span id="wb-toast-text">Listo · 3 leads sin web cargados en leads_sin_web.xlsx</span>
+          <span id="wb-toast-text">Listo · 3 prospectos sin web guardados en Excel</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Asymmetric Cloud Bento Grid -->
-  <section id="capacidades" class="section-block">
+  <!-- Animated System Pipeline (#flujo — Replaces basic 4 cards) -->
+  <section id="flujo" class="section-block">
+    <div class="container">
+      <div class="section-header-center">
+        <h2 class="section-title">Cómo trabaja el sistema <span>paso a paso</span></h2>
+        <p class="section-subtitle">
+          Flujo automatizado desde la búsqueda comercial hasta la entrega en planilla sin revelar configuraciones complejas al usuario final.
+        </p>
+      </div>
+
+      <div class="flow-canvas">
+        <div class="flow-nodes-track" id="flow-track">
+          <!-- Node 1 -->
+          <article class="flow-node is-active" data-step="0" tabindex="0">
+            <div class="flow-node-top">
+              <div class="flow-node-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              </div>
+              <span class="flow-node-pulse"></span>
+            </div>
+            <h3>1. Rubro y Localidad</h3>
+            <p>Ingresás el tipo de comercio y las zonas que querés prospectar en la ventana de la app.</p>
+            <div class="flow-node-chip">
+              <span>ENTRADA</span>
+              <span>Multi-búsqueda</span>
+            </div>
+          </article>
+
+          <div class="flow-wire" aria-hidden="true">
+            <div class="flow-wire-track"><div class="flow-wire-packet"></div></div>
+          </div>
+
+          <!-- Node 2 -->
+          <article class="flow-node" data-step="1" tabindex="0">
+            <div class="flow-node-top">
+              <div class="flow-node-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              </div>
+              <span class="flow-node-pulse"></span>
+            </div>
+            <h3>2. Motor Playwright Maps</h3>
+            <p>Navega las fichas comerciales en Google Maps de forma automática simulando lectura humana.</p>
+            <div class="flow-node-chip">
+              <span>EXTRACCIÓN</span>
+              <span>Sin Places API</span>
+            </div>
+          </article>
+
+          <div class="flow-wire" aria-hidden="true">
+            <div class="flow-wire-track"><div class="flow-wire-packet"></div></div>
+          </div>
+
+          <!-- Node 3 -->
+          <article class="flow-node" data-step="2" tabindex="0">
+            <div class="flow-node-top">
+              <div class="flow-node-icon flow-node-icon--amber">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+              </div>
+              <span class="flow-node-pulse"></span>
+            </div>
+            <h3>3. Descarta con Web</h3>
+            <p>Omite automáticamente empresas que ya tienen página y conserva solo comercios sin web y sin duplicar.</p>
+            <div class="flow-node-chip">
+              <span>FILTRO INTELIGENTE</span>
+              <span>0 repetidos</span>
+            </div>
+          </article>
+
+          <div class="flow-wire" aria-hidden="true">
+            <div class="flow-wire-track"><div class="flow-wire-packet"></div></div>
+          </div>
+
+          <!-- Node 4 -->
+          <article class="flow-node" data-step="3" tabindex="0">
+            <div class="flow-node-top">
+              <div class="flow-node-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+              </div>
+              <span class="flow-node-pulse"></span>
+            </div>
+            <h3>4. Excel &amp; Google Sheets</h3>
+            <p>Guarda teléfonos, Instagram, Facebook y link al mapa en Excel con enlaces directos o en Google Sheets.</p>
+            <div class="flow-node-chip">
+              <span>EXPORTACIÓN</span>
+              <span>XLSX + Sheets</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Animated Telemetry Readout Bar -->
+        <div class="flow-telemetry-bar">
+          <div id="flow-telemetry-msg" class="flow-telemetry-msg">
+            <strong>Paso 1 activo:</strong> Definí rubros y zonas comerciales para iniciar la cola de escaneo.
+          </div>
+          <div class="flow-filter-visual">
+            <span class="pill-discard">✕ Ya tiene sitio web</span>
+            <span class="pill-keep">✓ Sin web -> Excel / Sheets</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento Capabilities (Client-friendly clarity, confidential internals kept private) -->
+  <section id="capacidades" class="section-block" style="padding-top: 1.5rem;">
     <div class="container">
       <div class="section-header-left">
-        <h2 class="section-title">
-          Todo el ciclo de prospección <span>en una sola aplicación local.</span>
-        </h2>
+        <h2 class="section-title">Todo lo que necesitás <span>para prospectar negocios locales</span></h2>
         <p class="section-subtitle">
-          Diseñado para <strong>agencias web, freelancers y equipos B2B</strong> que necesitan prospectos comerciales reales sin pagar suscripciones ni límites de Google Cloud.
+          Pensado para <strong>agencias digitales, freelancers y vendedores B2B</strong> que buscan clientes reales sin gastar dinero en créditos mensuales.
         </p>
       </div>
 
       <div class="bento-cloud-grid">
-        <!-- Wide Feature Card (7 cols) -->
         <article class="bento-card col-span-7">
           <div class="bento-wide-inner">
             <div>
-              <h3>Motor Playwright + Scroll de Maps</h3>
+              <h3>Escaneo limpio directo desde tu Windows</h3>
               <p>
-                Automatiza la búsqueda de <code>"{nicho} en {ubicacion}"</code> recorriendo <strong><code>div[role="feed"]</code></strong> en Chromium y respetando pausas seguras para Cookies o CAPTCHAs iniciales.
+                Instalá la aplicación y empezá a buscar en minutos. No necesitás crear cuentas en Google Cloud ni pagar suscripciones por cada búsqueda que realizás.
               </p>
               <ul class="bento-checklist">
                 <li>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  <span>Autoinstala Chromium en <code>ms-playwright</code> si falta</span>
+                  <span>Búsquedas ilimitadas de comercios y zonas</span>
                 </li>
                 <li>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  <span>Sin consumir créditos pagos de Google Places API</span>
+                  <span>Preparación automática del navegador en la primera ejecución</span>
                 </li>
                 <li>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  <span>Empaquetado portátil con <code>buscador_prospectos.exe</code></span>
+                  <span>Control seguro contra duplicados entre campañas</span>
                 </li>
               </ul>
             </div>
 
             <div class="mini-radar-box">
-              <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--emerald);">[ BUSCADOR ACTIVO ]</div>
+              <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--emerald);">[ ESTADO DE SALIDA ]</div>
               <div class="mini-filter-row">
-                <span>1. Cola de palabras clave</span>
-                <code style="font-size: 0.72rem;">limit=15</code>
+                <span>Rubro + Localidad</span>
+                <span style="color: var(--ink-secondary); font-family: var(--font-mono); font-size: 0.72rem;">Automático</span>
               </div>
               <div class="mini-filter-row mini-filter-row--active">
-                <span>2. Captura de fichas Maps</span>
-                <span style="color: var(--emerald); font-family: var(--font-mono); font-size: 0.72rem;">LIVE SSE</span>
+                <span>Filtro comercios sin web</span>
+                <span style="color: var(--emerald); font-family: var(--font-mono); font-size: 0.72rem;">ACTIVO</span>
               </div>
               <div class="mini-filter-row">
-                <span>3. Extracción de redes y teléfono</span>
-                <span style="color: var(--ink-secondary); font-family: var(--font-mono); font-size: 0.72rem;">IG · FB · WA</span>
+                <span>Planilla Excel &amp; Google Sheets</span>
+                <span style="color: var(--ink-secondary); font-family: var(--font-mono); font-size: 0.72rem;">Listo CRM</span>
               </div>
             </div>
           </div>
         </article>
 
-        <!-- Side Card (5 cols) -->
         <article class="bento-card col-span-5">
           <div>
-            <h3>Filtro Inteligente "Sin Web"</h3>
+            <h3>Filtro Automático de Oportunidades</h3>
             <p>
-              Separa al instante las empresas que ya tienen página corporativa de los <strong>locales comerciales sin presencia web</strong>.
+              No perdés tiempo revisando empresas que ya tienen página. La app separa al instante los comercios listos para que les ofrezcas tu servicio.
             </p>
           </div>
           <div class="mini-radar-box">
             <div class="mini-filter-row">
-              <span style="color: var(--ink-secondary);">megatlon.com.ar</span>
-              <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);">OMITIDO</span>
+              <span style="color: var(--ink-secondary);">Cadena con sitio propio</span>
+              <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);">DESCARTADO</span>
             </div>
             <div class="mini-filter-row mini-filter-row--active">
               <strong>Iron Gym Villa Luro</strong>
@@ -216,78 +310,34 @@
           </div>
         </article>
 
-        <!-- Bottom Row: 3 Equal Bento Cards (4 cols each) -->
         <article class="bento-card col-span-4">
           <div>
-            <h3>Deduplicación y Guard Excel</h3>
+            <h3>Excel Ordenado y Clickeable</h3>
             <p>
-              Lee previamente la columna <strong>Nombre</strong> en <code>Prospectos Sin Web</code> para evitar duplicados. Si dejaste el Excel abierto, pausa y reintenta solo al cerrarlo.
+              Genera una planilla prolija con enlaces directos a Instagram, Facebook y ficha del mapa para contactar en un clic, cuidando el archivo si quedó abierto.
             </p>
           </div>
-          <span style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--emerald);">PermissionError Safe Retry</span>
-        </article>
-
-        <article class="bento-card col-span-4">
-          <div>
-            <h3>Streaming SSE en Tiempo Real</h3>
-            <p>
-              El backend local Express en el puerto <strong>3001</strong> transmite logs en vivo hacia la interfaz Electron por <code>GET /api/search/stream</code> con cancelación segura.
-            </p>
-          </div>
-          <span style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--emerald);">Node.js Express + EventSource</span>
+          <span style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--emerald);">Formato Profesional XLSX</span>
         </article>
 
         <article class="bento-card col-span-4">
           <div>
-            <h3>Google Sheets &amp; Licencia UUID</h3>
+            <h3>Sincronización con Google Sheets</h3>
             <p>
-              Sincronizá lotes de <strong>50 prospectos</strong> en Google Sheets API v4 y protegé tu copia mediante identificador único de hardware <code>DeviceID</code>.
+              Conectá opcionalmente tu hoja de cálculo en la nube para que tu equipo de ventas reciba los prospectos recién capturados de forma ordenada.
             </p>
           </div>
-          <span style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--emerald);">sheetsService.js + Apps Script</span>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Clean 4-Step Pipeline -->
-  <section id="flujo" class="section-block" style="padding-top: 1.5rem;">
-    <div class="container">
-      <div class="section-header-center">
-        <span class="eyebrow-pill">Flujo Operativo</span>
-        <h2 class="section-title">Cuatro pasos <span>de búsqueda a cierre</span></h2>
-        <p class="section-subtitle">
-          Estructura simple y predecible documentada de principio a fin.
-        </p>
-      </div>
-
-      <div class="steps-grid-4">
-        <article class="step-card">
-          <span class="step-num">01 · ENTRADA</span>
-          <h3>Cargás rubro y localidad</h3>
-          <p>Ingresás uno o varios nichos (ej. gimnasios, ferreterías, estéticas) y el límite de resultados por corrida.</p>
-          <span class="step-card-foot">POST /api/search</span>
+          <span style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--emerald);">Respaldo en la Nube</span>
         </article>
 
-        <article class="step-card">
-          <span class="step-num">02 · RASTREO</span>
-          <h3>Playwright recorre Maps</h3>
-          <p>El navegador captura fichas comerciales reales mediante scroll automático en el panel de resultados.</p>
-          <span class="step-card-foot">buscador_prospectos.py</span>
-        </article>
-
-        <article class="step-card">
-          <span class="step-num">03 · FILTRADO</span>
-          <h3>Descarta los que tienen web</h3>
-          <p>Filtra únicamente comercios sin sitio activo, extrayendo teléfono, dirección, Instagram y Facebook.</p>
-          <span class="step-card-foot">obtener_nombres_guardados()</span>
-        </article>
-
-        <article class="step-card">
-          <span class="step-num">04 · SALIDA</span>
-          <h3>Excel y Google Sheets</h3>
-          <p>Escribe la hoja <code>Prospectos Sin Web</code> con enlaces clickeables <code>=HYPERLINK()</code> y listas desplegables.</p>
-          <span class="step-card-foot">guardar_en_excel()</span>
+        <article class="bento-card col-span-4">
+          <div>
+            <h3>Licencia Perpetua para tu Equipo</h3>
+            <p>
+              Activación vinculada a tu computadora Windows mediante clave personal. Pagás una única vez sin renovaciones ni sorpresas mensuales.
+            </p>
+          </div>
+          <span style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--emerald);">Activación Segura 1 PC</span>
         </article>
       </div>
     </div>
@@ -297,7 +347,6 @@
   <section id="licencia" class="section-block">
     <div class="container">
       <div class="section-header-center">
-        <span class="eyebrow-pill">Licenciamiento Transparente</span>
         <h2 class="section-title">Un único pago, <span>sin créditos mensuales</span></h2>
         <p class="section-subtitle">
           Corré todas las búsquedas que necesites desde tu PC Windows por una inversión única.
@@ -307,22 +356,22 @@
       <div class="pricing-grid">
         <article class="tier-card">
           <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.35rem;">Alternativas en la Nube</h3>
-          <p style="font-size: 0.9rem; color: var(--ink-secondary); margin-bottom: 1.5rem;">Lo que pagás mes a mes en APIs y plataformas por créditos.</p>
+          <p style="font-size: 0.9rem; color: var(--ink-secondary); margin-bottom: 1.5rem;">Lo que pagás mes a mes en plataformas por créditos.</p>
 
           <ul class="bento-checklist" style="margin-top: 0; gap: 0.8rem;">
             <li><span style="color: var(--rose); font-weight: 700;">✕</span><span>Suscripciones recurrentes de $30 a $150 USD/mes</span></li>
             <li><span style="color: var(--rose); font-weight: 700;">✕</span><span>Costo extra por cada 1.000 filas exportadas</span></li>
-            <li><span style="color: var(--rose); font-weight: 700;">✕</span><span>Configuración manual de API keys de Google Cloud</span></li>
+            <li><span style="color: var(--rose); font-weight: 700;">✕</span><span>Configuraciones técnicas complejas de API keys</span></li>
             <li><span style="color: var(--rose); font-weight: 700;">✕</span><span>Sin filtro nativo enfocado en locales sin web</span></li>
           </ul>
 
-          <a href="docs.html" class="btn btn-ghost" style="margin-top: auto; width: 100%;">Leer Documentación Técnica</a>
+          <a href="docs.html" class="btn btn-ghost" style="margin-top: auto; width: 100%;">Ver Guía de Uso y Términos</a>
         </article>
 
         <article class="tier-card tier-card--featured">
           <span class="tier-badge">50% OFF · PAGO ÚNICO</span>
           <h3 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.3rem;">Licencia Perpetua Windows</h3>
-          <p style="font-size: 0.9rem; color: var(--ink-secondary); margin-bottom: 1.25rem;">Software de escritorio portable + motor compilado para 1 PC.</p>
+          <p style="font-size: 0.9rem; color: var(--ink-secondary); margin-bottom: 1.25rem;">Aplicación de escritorio lista para usar en 1 computadora.</p>
 
           <div style="margin-bottom: 1.25rem;">
             <span class="price-old">Antes $80.000 ARS</span>
@@ -333,10 +382,10 @@
           </div>
 
           <ul class="bento-checklist" style="margin-top: 0; margin-bottom: 1.75rem;">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Búsquedas ilimitadas sin APIs ni cuotas mensuales</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Exportación automática a <code>leads_sin_web.xlsx</code> sin duplicados</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Extracción de teléfono, Instagram, Facebook y Maps URL</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Integración por lotes a Google Sheets API v4</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Búsquedas ilimitadas sin cuotas mensuales</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Exportación automática a Excel sin duplicados</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Extracción de teléfono, Instagram, Facebook y Maps</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Integración opcional con Google Sheets y soporte</span></li>
           </ul>
 
           <button class="btn btn-emerald btn-trigger-modal" style="width: 100%; margin-top: auto;" data-price="40.000" data-plan="Licencia Perpetua Windows">
@@ -357,36 +406,36 @@
       <div class="faq-list">
         <div class="faq-item open">
           <button class="faq-trigger" type="button" aria-expanded="true">
-            <span>¿Necesito instalar Python o configurar dependencias manualmente?</span>
+            <span>¿Necesito conocimientos técnicos o instalar programas extra?</span>
             <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </button>
           <div class="faq-panel" style="max-height: 200px;">
             <div class="faq-panel-inner">
-              No en la versión empacada: el ejecutable portable de Electron incluye <code>buscador_prospectos.exe</code> y verifica o instala Chromium en <code>ms-playwright</code> automáticamente en la primera corrida.
+              No. La aplicación incluye un instalador listo para Windows 10 y 11 y prepara automáticamente el entorno necesario en la primera ejecución.
             </div>
           </div>
         </div>
 
         <div class="faq-item">
           <button class="faq-trigger" type="button" aria-expanded="false">
-            <span>¿Por qué el navegador se muestra 7 segundos al comenzar?</span>
+            <span>¿Por qué se abre una ventana de navegador al iniciar la búsqueda?</span>
             <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </button>
           <div class="faq-panel">
             <div class="faq-panel-inner">
-              Es una pausa intencional de seguridad para que puedas aceptar avisos de Cookies o resolver un CAPTCHA puntual de Google si aparece antes de que empiece el scroll automático.
+              Es una pausa breve inicial para que puedas aceptar avisos de cookies o verificaciones puntuales en pantalla antes de que el software automatice el recorrido.
             </div>
           </div>
         </div>
 
         <div class="faq-item">
           <button class="faq-trigger" type="button" aria-expanded="false">
-            <span>¿Qué pasa si vuelvo a ejecutar el escáner con el Excel abierto?</span>
+            <span>¿Qué incluye la licencia y dónde veo los Términos de Uso?</span>
             <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </button>
           <div class="faq-panel">
             <div class="faq-panel-inner">
-              El script captura el <code>PermissionError</code>, te avisa por consola y reintenta cada 4 segundos hasta que cerrás el documento en Excel, sin perder los leads capturados.
+              La licencia perpetua habilita búsquedas ilimitadas en 1 computadora Windows e incluye actualizaciones de compatibilidad. Podés leer los detalles completos en <a href="docs.html#terminos" style="color: var(--emerald); text-decoration: underline;">Guía y Términos de Uso</a>.
             </div>
           </div>
         </div>
@@ -401,10 +450,10 @@
         <div>
           <a href="#inicio" class="brand-lockup">
             <img src="logo-scrap.svg" class="brand-emblem" alt="Scrap Web System">
-            <span class="brand-wordmark">ScrapWeb <span class="brand-wordmark-tag">SYSTEM</span></span>
+            <span class="brand-wordmark">Scrap Web <span>System</span></span>
           </a>
           <p style="font-size: 0.86rem; color: var(--ink-secondary); margin-top: 0.75rem; max-width: 280px;">
-            Extracción automatizada de comercios sin sitio web desde tu PC Windows.
+            Prospección comercial geolocalizada con exportación directa a Excel y Google Sheets.
           </p>
         </div>
 
@@ -412,26 +461,26 @@
           <h5>Plataforma</h5>
           <ul>
             <li><a href="#workbench">Demo en Vivo</a></li>
-            <li><a href="#capacidades">Capacidades</a></li>
             <li><a href="#flujo">Cómo Funciona</a></li>
+            <li><a href="#capacidades">Capacidades</a></li>
             <li><a href="#licencia">Licencia Perpetua</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h5>Documentación</h5>
+          <h5>Soporte y Legal</h5>
           <ul>
-            <li><a href="docs.html#instalacion">Instalación y Requisitos</a></li>
-            <li><a href="docs.html#excel">Esquema XLSX (7 columnas)</a></li>
-            <li><a href="docs.html#api">API SSE &amp; Licenciamiento</a></li>
-            <li><a href="https://github.com/joak1267/Scrap-Web-System" target="_blank" rel="noopener noreferrer">Código en GitHub</a></li>
+            <li><a href="docs.html#guia">Guía de Uso</a></li>
+            <li><a href="docs.html#requisitos">Requisitos Windows</a></li>
+            <li><a href="docs.html#terminos">Términos de Uso y Licencia</a></li>
+            <li><a href="docs.html#privacidad">Uso Responsable</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <h5>Aviso Legal</h5>
           <p style="font-size: 0.81rem; color: var(--ink-secondary); line-height: 1.6;">
-            Software independiente de prospección B2B local. No está afiliado ni patrocinado por Google LLC ni sus servicios.
+            Herramienta de software independiente orientada a prospección comercial B2B sobre datos públicos visibles. No está afiliada, patrocinada ni asociada a Google LLC ni Meta Platforms.
           </p>
         </div>
       </div>
@@ -460,6 +509,10 @@
           <label for="buyer-email">Tu correo de entrega</label>
           <input type="email" id="buyer-email" placeholder="tuemail@empresa.com" required>
         </div>
+
+        <p style="font-size: 0.76rem; color: var(--ink-muted);">
+          Al continuar aceptás los <a href="docs.html#terminos" style="color: var(--emerald); text-decoration: underline;">Términos de Uso y Licencia</a>.
+        </p>
 
         <div id="modal-feedback" class="modal-feedback" role="status"></div>
 
@@ -501,7 +554,34 @@
       });
     });
 
-    // Interactive Workbench (Exact 7 columns from buscador_prospectos.py)
+    // Animated Flow Cycle & Click Selection
+    const flowNodes = document.querySelectorAll('.flow-node');
+    const flowMsgEl = document.getElementById('flow-telemetry-msg');
+    const flowMessages = [
+      '<strong>Paso 1 activo:</strong> Definí rubros y zonas comerciales para iniciar la cola de escaneo.',
+      '<strong>Paso 2 activo:</strong> Playwright recorre los comercios en Google Maps simulando lectura real.',
+      '<strong>Paso 3 activo:</strong> Descarta locales que ya tienen web y evita repetir registros previos.',
+      '<strong>Paso 4 activo:</strong> Exporta contactos listos en Excel (.xlsx) y sincroniza con Google Sheets.'
+    ];
+    let currentFlowStep = 0;
+
+    function setFlowStep(stepIdx) {
+      currentFlowStep = stepIdx;
+      flowNodes.forEach((n, idx) => n.classList.toggle('is-active', idx === stepIdx));
+      if (flowMsgEl) flowMsgEl.innerHTML = flowMessages[stepIdx];
+    }
+
+    flowNodes.forEach((node, idx) => {
+      node.addEventListener('click', () => {
+        setFlowStep(idx);
+      });
+    });
+
+    setInterval(() => {
+      setFlowStep((currentFlowStep + 1) % flowNodes.length);
+    }, 3200);
+
+    // Interactive Workbench
     const sampleRowsByNiche = {
       Gimnasios: [
         { name: 'Iron Gym {zone}', phone: '+54 11 3728-1920', addr: 'Av. Rivadavia 10240', ig: '@irongym_ba', fb: 'IronGymBA' },
@@ -584,26 +664,25 @@
       } else if (activeView === 'logs') {
         wbContent.innerHTML = `
           <div class="wb-terminal">
-            <div style="color:#71717A">[Joa Tech - Scanner] INICIANDO BUSQUEDA EN GOOGLE MAPS</div>
-            <div style="color:#3ECF8E">Objetivo: '${niche} en ${zone}' | Categoria: '${niche}'</div>
-            <div style="color:#A1A1AA">Verificando Chromium en AppData/Local/ms-playwright... [OK]</div>
-            <div style="color:#A1A1AA">Escaneando div[role="feed"] -&gt; 15 fichas analizadas.</div>
+            <div style="color:#71717A">[SISTEMA] Iniciando exploración comercial</div>
+            <div style="color:#3ECF8E">Criterio: '${niche} en ${zone}'</div>
+            <div style="color:#A1A1AA">Verificando comercios sin sitio web activo...</div>
             ${records.map((r, i) => `
               <div style="color:#F59E0B">🎯 [${i + 1}/3 SIN WEB] ${r.Nombre} · Tel: ${r.Telefono} · ${r.Instagram}</div>
             `).join('')}
-            <div style="color:#3ECF8E">✓ Guardados ${records.length} prospectos sin web en 'leads_sin_web.xlsx'</div>
+            <div style="color:#3ECF8E">✓ ${records.length} prospectos listos para exportación Excel y Sheets.</div>
           </div>
         `;
       } else {
         wbContent.innerHTML = `<pre class="wb-json">${JSON.stringify({
-          spreadsheetTab: 'Prospectos Sin Web',
-          batchBufferSize: 50,
-          query: `${niche} en ${zone}`,
-          leadsCount: records.length,
-          leads: records
+          hojaDestino: 'Prospectos Sin Web',
+          sincronizacion: 'Google Sheets + Excel (.xlsx)',
+          busqueda: `${niche} en ${zone}`,
+          prospectosNuevos: records.length,
+          datos: records
         }, null, 2)}</pre>`;
       }
-      wbToastText.textContent = `Listo · ${records.length} leads de ${niche} (${zone}) en leads_sin_web.xlsx`;
+      wbToastText.textContent = `Listo · ${records.length} prospectos de ${niche} (${zone}) guardados`;
     }
 
     function runWorkbenchScan() {
@@ -735,7 +814,7 @@
         }
         setFeedback('El servidor devolvió un error. Podés probar el modo simulación.', 'error');
       } catch {
-        setFeedback('El backend local de pagos (:3005) no está corriendo en este entorno web. Usá "Simular Pago" para probar el flujo completo.', 'info');
+        setFeedback('La pasarela local de pagos no está activa en este preview web. Usá "Simular Pago" para probar el flujo.', 'info');
       } finally {
         btnPayReal.disabled = false;
         btnPayReal.textContent = 'Pagar con Mercado Pago';
@@ -764,7 +843,7 @@
         if (data.success) {
           successTitle.textContent = '¡Pago simulado aprobado!';
           successKeyBox.textContent = data.licenseKey || 'SWS-PRO-LIVE-2026';
-          successNote.textContent = `Webhook local procesado correctamente para ${email}.`;
+          successNote.textContent = `Licencia generada para ${email}.`;
           modalBodyPanel.style.display = 'none';
           successView.classList.add('active');
           return;
@@ -774,7 +853,7 @@
         const demoCode = Math.random().toString(36).substring(2, 6).toUpperCase();
         successTitle.textContent = 'Simulación Preview Completada';
         successKeyBox.textContent = `SWS-DEMO-${demoCode}-2026`;
-        successNote.textContent = `Vista previa del flujo de entrega para ${email} (en producción lo dispara el webhook de Mercado Pago).`;
+        successNote.textContent = `Vista previa de entrega de licencia para ${email}.`;
         modalBodyPanel.style.display = 'none';
         successView.classList.add('active');
       } finally {

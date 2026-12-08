@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Documentación del Sistema — Scrap Web System</title>
-  <meta name="description" content="Guía técnica y operativa de Scrap Web System: instalación en Windows, flujo Playwright, esquema Excel XLSX de 7 columnas, Google Sheets API y licenciamiento.">
+  <title>Guía de Uso y Términos — Scrap Web System</title>
+  <meta name="description" content="Guía práctica de instalación y uso en Windows, requisitos de sistema, exportación a Excel/Google Sheets y Términos de Uso de Scrap Web System.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,29 +14,29 @@
   <link rel="icon" type="image/x-icon" href="icon.ico">
 </head>
 <body>
+  <div class="maps-backdrop" aria-hidden="true"></div>
+  <div class="maps-vignette" aria-hidden="true"></div>
+
   <header class="site-nav">
     <div class="container nav-inner">
       <div class="nav-left">
         <a href="index.html" class="brand-lockup">
           <img src="logo-scrap.svg" class="brand-emblem" alt="Scrap Web System">
-          <span class="brand-wordmark">
-            ScrapWeb <span class="brand-wordmark-tag">DOCS</span>
-          </span>
+          <span class="brand-wordmark">Scrap Web <span>System</span></span>
         </a>
 
         <nav class="nav-links" aria-label="Navegación principal">
           <a href="index.html#workbench">Demo en Vivo</a>
+          <a href="index.html#flujo">Cómo Funciona</a>
           <a href="index.html#capacidades">Capacidades</a>
-          <a href="docs.html" class="active">Documentación</a>
           <a href="index.html#licencia">Licencia</a>
+          <a href="docs.html" class="active">Guía y Términos</a>
         </nav>
       </div>
 
       <div class="nav-actions">
         <a href="index.html" class="btn btn-ghost">&larr; Volver al Sitio</a>
-        <a href="https://github.com/joak1267/Scrap-Web-System" target="_blank" rel="noopener noreferrer" class="btn btn-emerald">
-          Ver en GitHub
-        </a>
+        <a href="index.html#licencia" class="btn btn-emerald">Obtener Licencia</a>
       </div>
     </div>
   </header>
@@ -44,100 +44,66 @@
   <main class="container">
     <div class="docs-shell">
       <aside class="docs-sidebar">
-        <h4>Documentación de Producto</h4>
+        <h4>Guía y Legal</h4>
         <nav class="docs-nav" aria-label="Índice">
-          <a href="#instalacion">01. Instalación y Requisitos</a>
-          <a href="#arquitectura">02. Arquitectura por Capas</a>
-          <a href="#excel">03. Esquema Excel (.xlsx)</a>
-          <a href="#sheets">04. Sincronización Google Sheets</a>
-          <a href="#api">05. API SSE y Licenciamiento</a>
+          <a href="#guia">01. Guía Rápida de Uso</a>
+          <a href="#requisitos">02. Requisitos Windows</a>
+          <a href="#exportacion">03. Exportación Excel &amp; Sheets</a>
+          <a href="#terminos">04. Términos de Uso y Licencia</a>
+          <a href="#privacidad">05. Uso Responsable</a>
         </nav>
       </aside>
 
       <div class="docs-content">
-        <section id="instalacion" class="docs-card">
-          <span class="eyebrow-pill">01 · Instalación y Uso Local</span>
-          <h1>Cómo levantar o ejecutar Scrap Web System</h1>
+        <section id="guia" class="docs-card">
+          <h1>Guía Rápida de Uso</h1>
           <p>
-            El proyecto puede ejecutarse en Windows como binario portable compilado (<code>npm run dist</code>) o desde entorno de desarrollo conectando Electron, el backend Express y el script Python con Playwright.
+            Scrap Web System está diseñado para que cualquier usuario pueda generar listados de comercios sin sitio web en pocos minutos, sin configurar servidores ni claves de API externas.
           </p>
-          <pre class="docs-code"><code>git clone https://github.com/joak1267/Scrap-Web-System.git
-cd Scrap-Web-System
-
-# Instalar dependencias de raíz, UI React y API Express
-npm install
-cd frontend &amp;&amp; npm install &amp;&amp; cd ..
-cd backend  &amp;&amp; npm install &amp;&amp; cd ..
-
-# Compilar interfaz y abrir ventana Electron
-npm run build:frontend
-npm start</code></pre>
+          <ul>
+            <li><strong>1. Activación inicial:</strong> al abrir el programa en Windows, ingresá la clave de licencia recibida por correo para vincularla a tu computadora.</li>
+            <li><strong>2. Carga de búsquedas:</strong> escribí los rubros y localidades que querés explorar (por ejemplo, gimnasios, ferreterías, estéticas) y elegí el límite de fichas.</li>
+            <li><strong>3. Validación breve en pantalla:</strong> durante los primeros segundos se abre la ventana del navegador para permitir confirmar cookies o verificaciones puntuales antes del recorrido automático.</li>
+            <li><strong>4. Descarga de resultados:</strong> al finalizar, el archivo Excel queda guardado automáticamente en tu carpeta Documentos (o sincronizado en tu hoja conectada de Google Sheets).</li>
+          </ul>
         </section>
 
-        <section id="arquitectura" class="docs-card">
-          <span class="eyebrow-pill">02 · Arquitectura Técnica</span>
-          <h2>Comunicación entre Electron, Express SSE y Python</h2>
-          <p>
-            <code>scraperService.js</code> resuelve automáticamente si corre en modo desarrollo (<code>python.exe</code> + <code>buscador_prospectos.py</code>) o empaquetado (<code>buscador_prospectos.exe</code> y salida en <code>Documents/leads_sin_web.xlsx</code>), transmitiendo los logs en tiempo real al frontend.
-          </p>
-          <pre class="docs-code"><code>Electron Shell (main.js + preload.js IPC getDeviceUuid)
- ├── Frontend Desktop (frontend/ · React + Vite + Tailwind)
- ├── Backend Express (backend/server.js · Puerto 3001)
- │    ├── POST /api/search        -&gt; analyzeCompanyWebsites(keywords, limit)
- │    ├── GET  /api/search/stream -&gt; Stream SSE en tiempo real
- │    ├── scraperService.js       -&gt; Resolución de binario y Excel path
- │    └── sheetsService.js        -&gt; Buffer de 50 filas hacia Google Sheets
- └── Extractor Python (buscador_prospectos.py)
-      ├── playwright.sync_api     -&gt; Scroll en Maps + filtro Sin Web
-      ├── obtener_nombres_guardados() -&gt; Deduplicación previa en XLSX
-      └── guardar_en_excel()      -&gt; Hoja "Prospectos Sin Web"</code></pre>
+        <section id="requisitos" class="docs-card">
+          <h2>Requisitos del Sistema</h2>
+          <ul>
+            <li>Sistema operativo: Windows 10 u 11 (64 bits).</li>
+            <li>Conexión estable a internet durante la etapa de búsqueda.</li>
+            <li>Espacio libre en disco para el ejecutable y navegador auxiliar automático.</li>
+            <li>Microsoft Excel o compatible (LibreOffice / Google Sheets) para abrir los archivos exportados.</li>
+          </ul>
         </section>
 
-        <section id="excel" class="docs-card">
-          <span class="eyebrow-pill">03 · Salida OpenPyXL</span>
-          <h2>Estructura de <code>leads_sin_web.xlsx</code></h2>
+        <section id="exportacion" class="docs-card">
+          <h2>Exportación Excel (.xlsx) y Google Sheets</h2>
           <p>
-            Cada corrida crea o actualiza la pestaña <strong>"Prospectos Sin Web"</strong> con 7 columnas estilizadas, menú desplegable de categorías (<code>DataValidation</code>) y manejo automático de <code>PermissionError</code> si el archivo quedó abierto en Excel.
+            Cada corrida genera o actualiza tu planilla de prospectos con las columnas listas para gestión comercial: Categoría, Nombre del comercio, Teléfono, Dirección física, enlaces directos a Instagram, Facebook y ficha en mapa.
           </p>
-
-          <div style="overflow-x: auto;">
-            <table class="xlsx-table">
-              <thead>
-                <tr>
-                  <th>Col</th>
-                  <th>Campo</th>
-                  <th>Formato</th>
-                  <th>Detalle</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td><code>A</code></td><td><strong>Categoria</strong></td><td>Lista desplegable</td><td>8 rubros preconfigurados</td></tr>
-                <tr><td><code>B</code></td><td><strong>Nombre</strong></td><td>Texto izq.</td><td>Clave de deduplicación insensible a mayúsculas</td></tr>
-                <tr><td><code>C</code></td><td><strong>Telefono</strong></td><td>Texto centrado</td><td>Teléfono / WhatsApp del comercio</td></tr>
-                <tr><td><code>D</code></td><td><strong>Direccion</strong></td><td>Texto izq.</td><td>Ubicación comercial en Maps</td></tr>
-                <tr><td><code>E</code></td><td><strong>Instagram</strong></td><td><code>=HYPERLINK()</code></td><td>Enlace directo al perfil si existe</td></tr>
-                <tr><td><code>F</code></td><td><strong>Facebook</strong></td><td><code>=HYPERLINK()</code></td><td>Enlace directo a la fanpage si existe</td></tr>
-                <tr><td><code>G</code></td><td><strong>Enlace_Maps</strong></td><td><code>=HYPERLINK()</code></td><td>Link directo a la ficha de Google Maps</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section id="sheets" class="docs-card">
-          <span class="eyebrow-pill">04 · Google Sheets API v4</span>
-          <h2>Sincronización por lotes (<code>sheetsService.js</code>)</h2>
           <p>
-            Cuando se configuran <code>GOOGLE_SHEETS_SPREADSHEET_ID</code> y <code>GOOGLE_SHEETS_CREDENTIALS_PATH</code> en <code>backend/.env</code>, <code>saveLeadsToSheetsBatch()</code> acumula registros en memoria y los envía en bloques de 50 filas.
+            Antes de agregar nuevos registros, el sistema controla automáticamente los nombres ya existentes para evitar duplicados, y si dejaste el archivo Excel abierto te avisa para reintentar sin perder el trabajo recolectado.
           </p>
         </section>
 
-        <section id="api" class="docs-card">
-          <span class="eyebrow-pill">05 · Licenciamiento Hardware UUID</span>
-          <h2>Validación por <code>DeviceID</code> y Apps Script</h2>
+        <section id="terminos" class="docs-card">
+          <h2>Términos de Uso y Condiciones de Licencia</h2>
+          <ul>
+            <li><strong>Alcance de licencia:</strong> la licencia perpetua otorga derecho de uso no transferible en <strong>1 computadora Windows</strong> vinculada por identificador de equipo.</li>
+            <li><strong>Prohibición de redistribución:</strong> queda prohibida la reventa, compartición pública de claves, ingeniería inversa o distribución no autorizada del software.</li>
+            <li><strong>Pagos y entregas:</strong> las claves se emiten tras confirmarse el pago único y cubren el acceso continuo al software junto con actualizaciones de compatibilidad.</li>
+            <li><strong>Independencia de terceros:</strong> Scrap Web System es una herramienta independiente. Google, Google Maps, Excel, Instagram y Facebook son marcas registradas de sus respectivos propietarios, sin afiliación ni patrocinio alguno.</li>
+          </ul>
+        </section>
+
+        <section id="privacidad" class="docs-card">
+          <h2>Política de Uso Responsable</h2>
           <p>
-            <code>preload.js</code> expone <code>window.electronAPI.getDeviceUuid()</code> para verificar la clave contra la hoja <code>Licencias</code> en <code>licensing/licensing_api.js</code> (acciones <code>activate</code> y <code>check</code>), vinculando cada licencia a un equipo Windows único.
+            El software procesa la información localmente en la computadora del usuario sobre datos comerciales públicos visibles, sin almacenar bases de prospectos en servidores externos del desarrollador. Cada usuario es responsable de emplear los datos recopilados respetando las normativas comerciales y de privacidad aplicables en su jurisdicción.
           </p>
-          <a href="index.html#licencia" class="btn btn-emerald">Ver Licencia Perpetua</a>
+          <a href="index.html#licencia" class="btn btn-emerald" style="margin-top: 0.5rem;">Adquirir Licencia Perpetua</a>
         </section>
       </div>
     </div>
@@ -146,7 +112,7 @@ npm start</code></pre>
   <footer class="site-footer">
     <div class="container">
       <div class="footer-bottom" style="padding-top: 0;">
-        <span>Scrap Web System — Documentación Técnica</span>
+        <span>Scrap Web System &copy; 2026 — Guía de Uso y Términos</span>
         <span><a href="index.html" style="color: var(--emerald); font-weight: 600;">Volver a Scrap Web System</a></span>
       </div>
     </div>
