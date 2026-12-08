@@ -132,103 +132,159 @@
     </div>
   </section>
 
-  <!-- Animated System Pipeline (#flujo — Replaces basic 4 cards) -->
+  <!-- Connected Vertical Stepper + Video/GIF-Like Product Motion Stage (#flujo) -->
   <section id="flujo" class="section-block">
     <div class="container">
       <div class="section-header-center">
-        <h2 class="section-title">Cómo trabaja el sistema <span>paso a paso</span></h2>
+        <h2 class="section-title">Cómo funciona <span>en acción</span></h2>
         <p class="section-subtitle">
-          Flujo automatizado desde la búsqueda comercial hasta la entrega en planilla sin revelar configuraciones complejas al usuario final.
+          Mirá el recorrido completo del sistema desde que elegís el rubro hasta que los prospectos quedan listos en tu planilla.
         </p>
       </div>
 
-      <div class="flow-canvas">
-        <div class="flow-nodes-track" id="flow-track">
-          <!-- Node 1 -->
-          <article class="flow-node is-active" data-step="0" tabindex="0">
-            <div class="flow-node-top">
-              <div class="flow-node-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-              </div>
-              <span class="flow-node-pulse"></span>
-            </div>
-            <h3>1. Rubro y Localidad</h3>
-            <p>Ingresás el tipo de comercio y las zonas que querés prospectar en la ventana de la app.</p>
-            <div class="flow-node-chip">
-              <span>ENTRADA</span>
-              <span>Multi-búsqueda</span>
-            </div>
-          </article>
+      <div class="showcase-layout">
+        <!-- Connected Vertical Stepper with Animated Line -->
+        <div class="step-rail" id="step-rail">
+          <div class="step-rail-progress" id="rail-progress"></div>
 
-          <div class="flow-wire" aria-hidden="true">
-            <div class="flow-wire-track"><div class="flow-wire-packet"></div></div>
-          </div>
+          <button class="rail-step is-active" type="button" data-num="1" data-step="0">
+            <h3>Cargás rubro y localidad</h3>
+            <p>Escribís los comercios y zonas que querés explorar junto con el límite por corrida.</p>
+          </button>
 
-          <!-- Node 2 -->
-          <article class="flow-node" data-step="1" tabindex="0">
-            <div class="flow-node-top">
-              <div class="flow-node-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-              </div>
-              <span class="flow-node-pulse"></span>
-            </div>
-            <h3>2. Motor Playwright Maps</h3>
-            <p>Navega las fichas comerciales en Google Maps de forma automática simulando lectura humana.</p>
-            <div class="flow-node-chip">
-              <span>EXTRACCIÓN</span>
-              <span>Sin Places API</span>
-            </div>
-          </article>
+          <button class="rail-step" type="button" data-num="2" data-step="1">
+            <h3>Exploración automática en Maps</h3>
+            <p>El navegador inteligente recorre las fichas comerciales de la zona simulando lectura real.</p>
+          </button>
 
-          <div class="flow-wire" aria-hidden="true">
-            <div class="flow-wire-track"><div class="flow-wire-packet"></div></div>
-          </div>
+          <button class="rail-step" type="button" data-num="3" data-step="2">
+            <h3>Descarta empresas que ya tienen web</h3>
+            <p>Filtra automáticamente sitios activos y conserva solo negocios sin web y sin duplicar.</p>
+          </button>
 
-          <!-- Node 3 -->
-          <article class="flow-node" data-step="2" tabindex="0">
-            <div class="flow-node-top">
-              <div class="flow-node-icon flow-node-icon--amber">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
-              </div>
-              <span class="flow-node-pulse"></span>
-            </div>
-            <h3>3. Descarta con Web</h3>
-            <p>Omite automáticamente empresas que ya tienen página y conserva solo comercios sin web y sin duplicar.</p>
-            <div class="flow-node-chip">
-              <span>FILTRO INTELIGENTE</span>
-              <span>0 repetidos</span>
-            </div>
-          </article>
-
-          <div class="flow-wire" aria-hidden="true">
-            <div class="flow-wire-track"><div class="flow-wire-packet"></div></div>
-          </div>
-
-          <!-- Node 4 -->
-          <article class="flow-node" data-step="3" tabindex="0">
-            <div class="flow-node-top">
-              <div class="flow-node-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-              </div>
-              <span class="flow-node-pulse"></span>
-            </div>
-            <h3>4. Excel &amp; Google Sheets</h3>
-            <p>Guarda teléfonos, Instagram, Facebook y link al mapa en Excel con enlaces directos o en Google Sheets.</p>
-            <div class="flow-node-chip">
-              <span>EXPORTACIÓN</span>
-              <span>XLSX + Sheets</span>
-            </div>
-          </article>
+          <button class="rail-step" type="button" data-num="4" data-step="3">
+            <h3>Exportación a Excel y Google Sheets</h3>
+            <p>Genera tu planilla ordenada con enlaces directos lista para empezar a contactar clientes.</p>
+          </button>
         </div>
 
-        <!-- Animated Telemetry Readout Bar -->
-        <div class="flow-telemetry-bar">
-          <div id="flow-telemetry-msg" class="flow-telemetry-msg">
-            <strong>Paso 1 activo:</strong> Definí rubros y zonas comerciales para iniciar la cola de escaneo.
+        <!-- Auto-Playing Looping Product Animation (Video/GIF Style) -->
+        <div class="motion-stage-frame">
+          <div class="motion-stage-topbar">
+            <div class="motion-rec-pill">
+              <span class="motion-rec-dot"></span>
+              <span id="motion-scene-label">ESCENA 1/4 · ENTRADA DE BÚSQUEDA</span>
+            </div>
+            <button id="motion-play-toggle" class="motion-play-toggle" type="button">Pausar</button>
           </div>
-          <div class="flow-filter-visual">
-            <span class="pill-discard">✕ Ya tiene sitio web</span>
-            <span class="pill-keep">✓ Sin web -> Excel / Sheets</span>
+
+          <div class="motion-viewport">
+            <!-- Escena 1: Carga de Rubro -->
+            <div class="motion-scene is-active" data-scene="0">
+              <div class="s1-window">
+                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-muted);">NUEVA CAMPAÑA DE PROSPECCIÓN</div>
+                <div class="s1-input-mock">
+                  <span><span id="s1-typed-text">Gimnasios en Villa Luro</span><span class="s1-cursor-blink"></span></span>
+                  <span style="color: var(--emerald); font-size: 0.72rem;">Maps Ready</span>
+                </div>
+                <div class="s1-chips">
+                  <span class="s1-chip">+ Ferreterías Caballito</span>
+                  <span class="s1-chip">+ Estéticas Palermo</span>
+                  <span class="s1-chip">Límite: 15 fichas</span>
+                </div>
+                <div class="s1-launch-bar">
+                  <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-secondary);">Modo seguro sin APIs externas</span>
+                  <span class="s1-fake-btn">Iniciar Escaneo &rarr;</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Escena 2: Escaneo Radar & Scroll Feed en Maps -->
+            <div class="motion-scene" data-scene="1">
+              <div class="s2-split">
+                <div class="s2-map-box">
+                  <div class="s2-radar-sweep"></div>
+                  <span class="s2-pin" style="top: 28%; left: 32%;"></span>
+                  <span class="s2-pin s2-pin--em" style="top: 56%; left: 64%;"></span>
+                  <span class="s2-pin" style="top: 68%; left: 38%;"></span>
+                  <span style="position: absolute; bottom: 8px; left: 10px; font-family: var(--font-mono); font-size: 0.66rem; color: var(--emerald);">MAP FEED · SCROLL ACTIVO</span>
+                </div>
+                <div class="s2-feed-box">
+                  <div class="s2-feed-track">
+                    <div class="s2-place-card"><strong>Iron Gym Villa Luro</strong><span>Av. Rivadavia 10240 · Revisando URL...</span></div>
+                    <div class="s2-place-card"><strong>Megatlon Villa Luro</strong><span>Yerbal 4920 · Revisando URL...</span></div>
+                    <div class="s2-place-card"><strong>Estudio Pilates Harmony</strong><span>Basualdo 415 · Revisando URL...</span></div>
+                    <div class="s2-place-card"><strong>Box Fuerza Sur</strong><span>Alberdi 4980 · Revisando URL...</span></div>
+                    <div class="s2-place-card"><strong>Iron Gym Villa Luro</strong><span>Av. Rivadavia 10240 · Revisando URL...</span></div>
+                    <div class="s2-place-card"><strong>Megatlon Villa Luro</strong><span>Yerbal 4920 · Revisando URL...</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Escena 3: Filtro Descarta Con Web -->
+            <div class="motion-scene" data-scene="2">
+              <div class="s3-gate">
+                <div class="s3-row s3-row--discard">
+                  <div>
+                    <strong style="display: block; color: var(--ink-primary);">Megatlon Villa Luro</strong>
+                    <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-muted);">Posee sitio web activo</span>
+                  </div>
+                  <span class="pill-discard">✕ DESCARTADO</span>
+                </div>
+                <div class="s3-row s3-row--keep">
+                  <div>
+                    <strong style="display: block; color: var(--ink-primary);">Iron Gym Villa Luro</strong>
+                    <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--amber);">Sin página web · +54 11 3728-1920</span>
+                  </div>
+                  <span class="badge-opportunity">✓ SIN WEB</span>
+                </div>
+                <div class="s3-row s3-row--keep">
+                  <div>
+                    <strong style="display: block; color: var(--ink-primary);">Estudio Pilates Harmony</strong>
+                    <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--amber);">Sin página web · @harmony_pilates</span>
+                  </div>
+                  <span class="badge-opportunity">✓ SIN WEB</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Escena 4: Exportación Excel & Google Sheets -->
+            <div class="motion-scene" data-scene="3">
+              <div class="s4-export-box">
+                <div class="s4-header">
+                  <span>leads_sin_web.xlsx · Prospectos Sin Web</span>
+                  <span>Google Sheets ✓</span>
+                </div>
+                <div class="s4-row-anim">
+                  <strong style="color: var(--ink-primary);">Iron Gym Villa Luro</strong>
+                  <span style="color: var(--ink-secondary);">+54 11 3728-1920</span>
+                  <span style="color: var(--emerald); text-align: right;">IG · Maps ↗</span>
+                </div>
+                <div class="s4-row-anim">
+                  <strong style="color: var(--ink-primary);">Estudio Pilates Harmony</strong>
+                  <span style="color: var(--ink-secondary);">+54 11 2894-3310</span>
+                  <span style="color: var(--emerald); text-align: right;">IG · Maps ↗</span>
+                </div>
+                <div class="s4-row-anim">
+                  <strong style="color: var(--ink-primary);">Box Fuerza Sur</strong>
+                  <span style="color: var(--ink-secondary);">+54 11 5402-7741</span>
+                  <span style="color: var(--emerald); text-align: right;">FB · Maps ↗</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="motion-timeline-bar">
+            <div class="motion-progress-track">
+              <div id="motion-progress-fill" class="motion-progress-fill"></div>
+            </div>
+            <div class="motion-scene-dots" role="tablist" aria-label="Escenas de animación">
+              <button class="motion-dot-btn is-active" data-scene-btn="0" type="button" aria-label="Escena 1"></button>
+              <button class="motion-dot-btn" data-scene-btn="1" type="button" aria-label="Escena 2"></button>
+              <button class="motion-dot-btn" data-scene-btn="2" type="button" aria-label="Escena 3"></button>
+              <button class="motion-dot-btn" data-scene-btn="3" type="button" aria-label="Escena 4"></button>
+            </div>
           </div>
         </div>
       </div>
@@ -554,32 +610,82 @@
       });
     });
 
-    // Animated Flow Cycle & Click Selection
-    const flowNodes = document.querySelectorAll('.flow-node');
-    const flowMsgEl = document.getElementById('flow-telemetry-msg');
-    const flowMessages = [
-      '<strong>Paso 1 activo:</strong> Definí rubros y zonas comerciales para iniciar la cola de escaneo.',
-      '<strong>Paso 2 activo:</strong> Playwright recorre los comercios en Google Maps simulando lectura real.',
-      '<strong>Paso 3 activo:</strong> Descarta locales que ya tienen web y evita repetir registros previos.',
-      '<strong>Paso 4 activo:</strong> Exporta contactos listos en Excel (.xlsx) y sincroniza con Google Sheets.'
-    ];
-    let currentFlowStep = 0;
+    // Connected Vertical Stepper + Synchronized Auto-Playing Motion Stage
+    const railSteps = document.querySelectorAll('.rail-step');
+    const railProgress = document.getElementById('rail-progress');
+    const motionScenes = document.querySelectorAll('.motion-scene');
+    const motionDots = document.querySelectorAll('.motion-dot-btn');
+    const motionProgressFill = document.getElementById('motion-progress-fill');
+    const motionSceneLabel = document.getElementById('motion-scene-label');
+    const motionPlayToggle = document.getElementById('motion-play-toggle');
+    const s1TypedText = document.getElementById('s1-typed-text');
 
-    function setFlowStep(stepIdx) {
-      currentFlowStep = stepIdx;
-      flowNodes.forEach((n, idx) => n.classList.toggle('is-active', idx === stepIdx));
-      if (flowMsgEl) flowMsgEl.innerHTML = flowMessages[stepIdx];
+    const sceneLabels = [
+      'ESCENA 1/4 · ENTRADA DE BÚSQUEDA',
+      'ESCENA 2/4 · EXPLORACIÓN AUTOMÁTICA EN MAPS',
+      'ESCENA 3/4 · DESCARTE INTELIGENTE SIN WEB',
+      'ESCENA 4/4 · EXPORTACIÓN EXCEL & GOOGLE SHEETS'
+    ];
+    const progressHeights = ['0%', '33%', '66%', '100%'];
+    const typingQueries = ['Gimnasios en Villa Luro', 'Ferreterías en Caballito', 'Estéticas en Palermo'];
+
+    let activeMotionIdx = 0;
+    let isPlayingMotion = true;
+    let motionTimer = null;
+    let typingQueryIdx = 0;
+
+    function setMotionStep(idx) {
+      activeMotionIdx = idx;
+
+      railSteps.forEach((step, i) => {
+        step.classList.toggle('is-active', i === idx);
+        step.classList.toggle('is-passed', i < idx);
+      });
+      if (railProgress) railProgress.style.height = progressHeights[idx];
+
+      motionScenes.forEach((scene, i) => scene.classList.toggle('is-active', i === idx));
+      motionDots.forEach((dot, i) => dot.classList.toggle('is-active', i === idx));
+      if (motionProgressFill) motionProgressFill.style.width = `${(idx + 1) * 25}%`;
+      if (motionSceneLabel) motionSceneLabel.textContent = sceneLabels[idx];
+
+      if (idx === 0 && s1TypedText) {
+        s1TypedText.textContent = typingQueries[typingQueryIdx % typingQueries.length];
+        typingQueryIdx++;
+      }
     }
 
-    flowNodes.forEach((node, idx) => {
-      node.addEventListener('click', () => {
-        setFlowStep(idx);
+    function startMotionLoop() {
+      if (motionTimer) clearInterval(motionTimer);
+      motionTimer = setInterval(() => {
+        if (isPlayingMotion) {
+          setMotionStep((activeMotionIdx + 1) % 4);
+        }
+      }, 3100);
+    }
+
+    railSteps.forEach((step, idx) => {
+      step.addEventListener('click', () => {
+        setMotionStep(idx);
+        startMotionLoop();
       });
     });
 
-    setInterval(() => {
-      setFlowStep((currentFlowStep + 1) % flowNodes.length);
-    }, 3200);
+    motionDots.forEach((dot, idx) => {
+      dot.addEventListener('click', () => {
+        setMotionStep(idx);
+        startMotionLoop();
+      });
+    });
+
+    if (motionPlayToggle) {
+      motionPlayToggle.addEventListener('click', () => {
+        isPlayingMotion = !isPlayingMotion;
+        motionPlayToggle.textContent = isPlayingMotion ? 'Pausar' : 'Reproducir';
+      });
+    }
+
+    setMotionStep(0);
+    startMotionLoop();
 
     // Interactive Workbench
     const sampleRowsByNiche = {
