@@ -125,7 +125,7 @@ code {
 .nav-left {
   display: flex;
   align-items: center;
-  gap: 2.25rem;
+  gap: 1.75rem;
 }
 
 /* Emblem + Wordmark Brand Lockup */
@@ -167,13 +167,14 @@ code {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 .nav-links a {
-  font-size: 0.875rem;
+  font-size: 0.86rem;
   font-weight: 500;
   color: var(--ink-secondary);
+  white-space: nowrap;
   transition: color var(--transition);
 }
 
