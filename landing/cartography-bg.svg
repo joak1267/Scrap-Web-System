@@ -1,0 +1,66 @@
+<svg width="1440" height="900" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1440" height="900" fill="#F6F7F4"/>
+
+  <!-- Subtle drafting micro-grid -->
+  <defs>
+    <pattern id="draftGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#DDE4DF" stroke-width="0.75"/>
+    </pattern>
+  </defs>
+  <rect width="1440" height="900" fill="url(#draftGrid)" opacity="0.7"/>
+
+  <!-- Cadastral City Blocks & Avenues -->
+  <g stroke="#CFD9D3" stroke-width="1.4" opacity="0.85">
+    <path d="M-40 165 L420 120 L920 205 L1480 145"/>
+    <path d="M-40 380 L360 330 L880 415 L1480 355"/>
+    <path d="M-40 620 L480 570 L990 655 L1480 595"/>
+    <path d="M-40 810 L440 765 L960 845 L1480 795"/>
+
+    <path d="M180 -30 L140 310 L215 640 L175 940"/>
+    <path d="M460 -30 L420 325 L495 660 L465 940"/>
+    <path d="M840 -30 L885 305 L810 645 L855 940"/>
+    <path d="M1190 -30 L1145 340 L1220 680 L1180 940"/>
+
+    <!-- Diagonal commercial avenue -->
+    <path d="M-60 720 L580 460 L1490 90" stroke="#C5D2CA" stroke-width="2.2"/>
+    <path d="M290 -30 L740 430 L1240 930" stroke="#C5D2CA" stroke-width="1.8" stroke-dasharray="8 8"/>
+  </g>
+
+  <!-- Subtle commercial parcel blocks -->
+  <g fill="#E9EEEA" stroke="#D5DFD8" stroke-width="1" opacity="0.68">
+    <rect x="215" y="185" width="92" height="58" rx="4"/>
+    <rect x="318" y="185" width="66" height="58" rx="4"/>
+    <rect x="920" y="238" width="110" height="62" rx="4"/>
+    <rect x="1044" y="238" width="76" height="62" rx="4"/>
+    <rect x="520" y="458" width="96" height="64" rx="4"/>
+    <rect x="630" y="458" width="84" height="64" rx="4"/>
+    <rect x="1020" y="485" width="104" height="58" rx="4"/>
+    <rect x="240" y="655" width="112" height="54" rx="4"/>
+  </g>
+
+  <!-- Concentric Scan Zones -->
+  <g stroke="#059669" stroke-opacity="0.16" stroke-width="1.2">
+    <circle cx="1065" cy="295" r="115" stroke-dasharray="6 6"/>
+    <circle cx="1065" cy="295" r="195"/>
+    <circle cx="1065" cy="295" r="285" stroke-dasharray="4 8"/>
+    <circle cx="310" cy="610" r="145" stroke-dasharray="5 7"/>
+  </g>
+
+  <!-- Storefront Signals (Emerald = Audited, Amber = No Website Lead) -->
+  <g opacity="0.82">
+    <circle cx="1065" cy="295" r="16" fill="#059669" fill-opacity="0.12"/>
+    <circle cx="1065" cy="295" r="5" fill="#059669"/>
+
+    <circle cx="965" cy="260" r="14" fill="#D97706" fill-opacity="0.16"/>
+    <circle cx="965" cy="260" r="5" fill="#D97706"/>
+
+    <circle cx="1155" cy="365" r="14" fill="#D97706" fill-opacity="0.16"/>
+    <circle cx="1155" cy="365" r="5" fill="#D97706"/>
+
+    <circle cx="310" cy="610" r="14" fill="#059669" fill-opacity="0.12"/>
+    <circle cx="310" cy="610" r="4.5" fill="#059669"/>
+
+    <circle cx="670" cy="490" r="13" fill="#059669" fill-opacity="0.1"/>
+    <circle cx="670" cy="490" r="4" fill="#059669"/>
+  </g>
+</svg>
