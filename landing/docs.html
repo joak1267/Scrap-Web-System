@@ -3,41 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Manual de Marca y Documentación Técnica — Scrap Web System</title>
-  <meta name="description" content="Manual oficial de marca v2.0, paleta cromática, logotipo, arquitectura Electron/Express/Playwright y esquema XLSX de Scrap Web System.">
+  <title>Documentación del Sistema — Scrap Web System</title>
+  <meta name="description" content="Guía técnica y operativa de Scrap Web System: instalación en Windows, flujo Playwright, esquema Excel XLSX de 7 columnas, Google Sheets API y licenciamiento.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/x-icon" href="icon.ico">
 </head>
 <body>
-  <div class="cartography-canvas" aria-hidden="true"></div>
-  <div class="cartography-vignette" aria-hidden="true"></div>
-
   <header class="site-nav">
     <div class="container nav-inner">
-      <a href="index.html" class="brand-link">
-        <img src="logo-scrap.svg" class="brand-logo" alt="Scrap Web System Logo">
-        <span class="brand-name">Scrap Web <span>System</span></span>
-      </a>
+      <div class="nav-left">
+        <a href="index.html" class="brand-lockup">
+          <img src="logo-scrap.svg" class="brand-emblem" alt="Scrap Web System">
+          <span class="brand-wordmark">
+            ScrapWeb <span class="brand-wordmark-tag">DOCS</span>
+          </span>
+        </a>
 
-      <nav class="nav-links" aria-label="Navegación principal">
-        <a href="index.html#como-funciona">Flujo</a>
-        <a href="index.html#exportacion">Esquema XLSX</a>
-        <a href="index.html#arquitectura">Arquitectura</a>
-        <a href="docs.html" class="active">Manual &amp; Docs</a>
-        <a href="index.html#licencia">Licencia</a>
-      </nav>
+        <nav class="nav-links" aria-label="Navegación principal">
+          <a href="index.html#workbench">Demo en Vivo</a>
+          <a href="index.html#capacidades">Capacidades</a>
+          <a href="docs.html" class="active">Documentación</a>
+          <a href="index.html#licencia">Licencia</a>
+        </nav>
+      </div>
 
       <div class="nav-actions">
-        <a href="index.html" class="btn btn-outline" style="padding: 0.52rem 0.95rem; font-size: 0.8125rem;">
-          &larr; Volver al Sitio
-        </a>
-        <a href="https://github.com/joak1267/Scrap-Web-System" target="_blank" rel="noopener noreferrer" class="btn btn-emerald" style="padding: 0.52rem 1.05rem; font-size: 0.8125rem;">
-          Ver Repo en GitHub
+        <a href="index.html" class="btn btn-ghost">&larr; Volver al Sitio</a>
+        <a href="https://github.com/joak1267/Scrap-Web-System" target="_blank" rel="noopener noreferrer" class="btn btn-emerald">
+          Ver en GitHub
         </a>
       </div>
     </div>
@@ -46,184 +44,100 @@
   <main class="container">
     <div class="docs-shell">
       <aside class="docs-sidebar">
-        <h4>Contenido Oficial v2.0</h4>
-        <nav class="docs-nav" aria-label="Índice de documentación">
-          <a href="#marca">01. Identidad y Paleta</a>
-          <a href="#logo">02. Logotipo y Tipografía</a>
-          <a href="#sistema">03. Arquitectura del Sistema</a>
-          <a href="#excel">04. Esquema Excel (.xlsx)</a>
+        <h4>Documentación de Producto</h4>
+        <nav class="docs-nav" aria-label="Índice">
+          <a href="#instalacion">01. Instalación y Requisitos</a>
+          <a href="#arquitectura">02. Arquitectura por Capas</a>
+          <a href="#excel">03. Esquema Excel (.xlsx)</a>
+          <a href="#sheets">04. Sincronización Google Sheets</a>
           <a href="#api">05. API SSE y Licenciamiento</a>
         </nav>
       </aside>
 
       <div class="docs-content">
-        <!-- 01. Brand Identity & Interactive Palette -->
-        <section id="marca" class="paper-card">
-          <span class="tech-marker">[ 01 — MANUAL DE MARCA v2.0 ]</span>
-          <h1 class="section-title" style="font-size: 2.15rem;">Identidad Field Cartography &amp; Outbound</h1>
-          <p class="section-subtitle">
-            Sistema visual propio diseñado para separar a Scrap Web System de interfaces genéricas oscuras. Combina papel editorial luminoso para lectura y análisis con consolas de carbón botánico para ejecución técnica. Clic en cualquier color para copiar el código Hex.
+        <section id="instalacion" class="docs-card">
+          <span class="eyebrow-pill">01 · Instalación y Uso Local</span>
+          <h1>Cómo levantar o ejecutar Scrap Web System</h1>
+          <p>
+            El proyecto puede ejecutarse en Windows como binario portable compilado (<code>npm run dist</code>) o desde entorno de desarrollo conectando Electron, el backend Express y el script Python con Playwright.
           </p>
+          <pre class="docs-code"><code>git clone https://github.com/joak1267/Scrap-Web-System.git
+cd Scrap-Web-System
 
-          <div class="swatch-grid">
-            <button class="swatch-card" type="button" data-hex="#F6F7F4">
-              <div class="swatch-color-block" style="background: #F6F7F4; border-bottom: 1px solid #D8DFDA;"></div>
-              <div class="swatch-meta">
-                <strong>Alabastro Técnico</strong>
-                <span>#F6F7F4 · Canvas principal</span>
-              </div>
-            </button>
+# Instalar dependencias de raíz, UI React y API Express
+npm install
+cd frontend &amp;&amp; npm install &amp;&amp; cd ..
+cd backend  &amp;&amp; npm install &amp;&amp; cd ..
 
-            <button class="swatch-card" type="button" data-hex="#0D1512">
-              <div class="swatch-color-block" style="background: #0D1512;"></div>
-              <div class="swatch-meta">
-                <strong>Carbón Botánico</strong>
-                <span>#0D1512 · Consola y código</span>
-              </div>
-            </button>
-
-            <button class="swatch-card" type="button" data-hex="#059669">
-              <div class="swatch-color-block" style="background: #059669;"></div>
-              <div class="swatch-meta">
-                <strong>Esmeralda Señal</strong>
-                <span>#059669 · CTA y éxito XLSX</span>
-              </div>
-            </button>
-
-            <button class="swatch-card" type="button" data-hex="#D97706">
-              <div class="swatch-color-block" style="background: #D97706;"></div>
-              <div class="swatch-meta">
-                <strong>Ámbar Oportunidad</strong>
-                <span>#D97706 · Badge "Sin Web"</span>
-              </div>
-            </button>
-
-            <button class="swatch-card" type="button" data-hex="#2F3640">
-              <div class="swatch-color-block" style="background: #2F3640;"></div>
-              <div class="swatch-meta">
-                <strong>Carbón XLSX</strong>
-                <span>#2F3640 · Cabecera Excel</span>
-              </div>
-            </button>
-
-            <button class="swatch-card" type="button" data-hex="#111C18">
-              <div class="swatch-color-block" style="background: #111C18;"></div>
-              <div class="swatch-meta">
-                <strong>Grafito Profundo</strong>
-                <span>#111C18 · Titulares H1-H3</span>
-              </div>
-            </button>
-          </div>
-          <p id="copy-toast" style="margin-top: 0.85rem; font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-emerald); min-height: 1.2em;"></p>
+# Compilar interfaz y abrir ventana Electron
+npm run build:frontend
+npm start</code></pre>
         </section>
 
-        <!-- 02. Logo & Typography -->
-        <section id="logo" class="paper-card">
-          <span class="tech-marker">[ 02 — LOGOTIPO Y TIPOGRAFÍA ]</span>
-          <h2 class="section-title" style="font-size: 1.75rem;">Construcción del símbolo y escala tipográfica</h2>
-          <p class="section-subtitle" style="font-size: 0.94rem;">
-            El isotipo fusiona un puntero de localización comercial sobre retícula cartográfica con tres barras de fila estructurada y un nodo ámbar que señala el prospecto sin web detectado.
+        <section id="arquitectura" class="docs-card">
+          <span class="eyebrow-pill">02 · Arquitectura Técnica</span>
+          <h2>Comunicación entre Electron, Express SSE y Python</h2>
+          <p>
+            <code>scraperService.js</code> resuelve automáticamente si corre en modo desarrollo (<code>python.exe</code> + <code>buscador_prospectos.py</code>) o empaquetado (<code>buscador_prospectos.exe</code> y salida en <code>Documents/leads_sin_web.xlsx</code>), transmitiendo los logs en tiempo real al frontend.
           </p>
-
-          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem;">
-            <div style="padding: 1.5rem; border: 1px solid var(--border-hairline); border-radius: var(--radius-md); background: #F6F7F4; display: flex; align-items: center; gap: 1rem;">
-              <img src="logo-scrap.svg" width="64" height="64" alt="Logo sobre fondo claro">
-              <div>
-                <strong style="display: block;">Versión sobre fondo claro</strong>
-                <span style="font-size: 0.82rem; color: var(--ink-secondary);">Uso estándar en navbar, Docs y Windows <code>icon.ico</code>.</span>
-              </div>
-            </div>
-
-            <div style="padding: 1.5rem; border-radius: var(--radius-md); background: #0D1512; color: #f8fafc; display: flex; align-items: center; gap: 1rem;">
-              <img src="logo-scrap.svg" width="64" height="64" alt="Logo sobre fondo oscuro">
-              <div>
-                <strong style="display: block;">Versión sobre superficie oscura</strong>
-                <span style="font-size: 0.82rem; color: #94a3b8;">Uso en footer, consolas SSE y shell Electron.</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="schema-list" style="margin-top: 1.25rem;">
-            <div class="schema-col-item">
-              <strong>Space Grotesk (600 / 700)</strong>
-              <span>Titulares editoriales y métricas principales</span>
-            </div>
-            <div class="schema-col-item">
-              <strong>Plus Jakarta Sans (400–700)</strong>
-              <span>Párrafos, tarjetas y formularios de interfaz</span>
-            </div>
-            <div class="schema-col-item">
-              <strong>JetBrains Mono (400 / 600)</strong>
-              <span>Logs SSE, endpoints, columnas XLSX y códigos</span>
-            </div>
-            <div class="schema-col-item">
-              <strong>Área de Respeto 0.5x</strong>
-              <span>Mínimo 24px web · Multiresolución ICO (16–256px)</span>
-            </div>
-          </div>
-        </section>
-
-        <!-- 03. Architecture -->
-        <section id="sistema" class="paper-card">
-          <span class="tech-marker">[ 03 — ARQUITECTURA DE CÓDIGO ]</span>
-          <h2 class="section-title" style="font-size: 1.75rem;">Cómo funciona Scrap Web System internamente</h2>
-          <div class="code-panel" style="margin-top: 1rem;">
-            <pre><code>Electron Shell (main.js + preload.js IPC getDeviceUuid)
- ├── Frontend Desktop (React + Vite + Tailwind)
- ├── Backend Express (backend/server.js :3001)
+          <pre class="docs-code"><code>Electron Shell (main.js + preload.js IPC getDeviceUuid)
+ ├── Frontend Desktop (frontend/ · React + Vite + Tailwind)
+ ├── Backend Express (backend/server.js · Puerto 3001)
  │    ├── POST /api/search        -&gt; analyzeCompanyWebsites(keywords, limit)
- │    ├── GET  /api/search/stream -&gt; Server-Sent Events (SSE) en vivo
- │    ├── scraperService.js       -&gt; Resuelve Python dev o buscador_prospectos.exe
- │    └── sheetsService.js        -&gt; Buffer de 50 filas hacia Google Sheets v4
- └── Motor Extractor (buscador_prospectos.py)
-      ├── playwright.sync_api     -&gt; Chromium scroll + verificación URL/redes
-      ├── obtener_nombres_guardados() -&gt; Deduplicación contra XLSX previo
-      └── guardar_en_excel()      -&gt; Hoja "Prospectos Sin Web" (7 columnas)</code></pre>
-          </div>
+ │    ├── GET  /api/search/stream -&gt; Stream SSE en tiempo real
+ │    ├── scraperService.js       -&gt; Resolución de binario y Excel path
+ │    └── sheetsService.js        -&gt; Buffer de 50 filas hacia Google Sheets
+ └── Extractor Python (buscador_prospectos.py)
+      ├── playwright.sync_api     -&gt; Scroll en Maps + filtro Sin Web
+      ├── obtener_nombres_guardados() -&gt; Deduplicación previa en XLSX
+      └── guardar_en_excel()      -&gt; Hoja "Prospectos Sin Web"</code></pre>
         </section>
 
-        <!-- 04. Excel Export Schema -->
-        <section id="excel" class="paper-card">
-          <span class="tech-marker">[ 04 — ESQUEMA EXCEL OPENPYXL ]</span>
-          <h2 class="section-title" style="font-size: 1.75rem;">Columnas de <code>leads_sin_web.xlsx</code></h2>
-          <p class="section-subtitle" style="font-size: 0.94rem;">
-            Todas las filas nuevas se escriben en la pestaña <code>Prospectos Sin Web</code> con estilos <code>Segoe UI</code>, bordes finos <code>#E0E0E0</code>, zebra striping <code>#F8F9FA</code> y protección ante bloqueos si dejaste el archivo abierto en Excel.
+        <section id="excel" class="docs-card">
+          <span class="eyebrow-pill">03 · Salida OpenPyXL</span>
+          <h2>Estructura de <code>leads_sin_web.xlsx</code></h2>
+          <p>
+            Cada corrida crea o actualiza la pestaña <strong>"Prospectos Sin Web"</strong> con 7 columnas estilizadas, menú desplegable de categorías (<code>DataValidation</code>) y manejo automático de <code>PermissionError</code> si el archivo quedó abierto en Excel.
           </p>
 
-          <div style="overflow-x: auto; margin-top: 1.25rem;">
-            <table class="sandbox-table" style="border: 1px solid var(--border-hairline);">
+          <div style="overflow-x: auto;">
+            <table class="xlsx-table">
               <thead>
                 <tr>
-                  <th>Columna</th>
-                  <th>Cabecera</th>
-                  <th>Tipo / Fórmula</th>
-                  <th>Propósito</th>
+                  <th>Col</th>
+                  <th>Campo</th>
+                  <th>Formato</th>
+                  <th>Detalle</th>
                 </tr>
               </thead>
               <tbody>
-                <tr><td><code>A</code></td><td><strong>Categoria</strong></td><td><code>DataValidation</code> lista</td><td>Clasifica rubro (Gimnasios, Ferreterías, etc.)</td></tr>
-                <tr><td><code>B</code></td><td><strong>Nombre</strong></td><td>Texto izq.</td><td>Nombre del local y clave de deduplicación</td></tr>
-                <tr><td><code>C</code></td><td><strong>Telefono</strong></td><td>Texto centrado</td><td>Teléfono / WhatsApp para primer contacto</td></tr>
-                <tr><td><code>D</code></td><td><strong>Direccion</strong></td><td>Texto izq.</td><td>Dirección física registrada en Maps</td></tr>
-                <tr><td><code>E</code></td><td><strong>Instagram</strong></td><td><code>=HYPERLINK(url, "Instagram")</code></td><td>Acceso directo en 1 clic</td></tr>
-                <tr><td><code>F</code></td><td><strong>Facebook</strong></td><td><code>=HYPERLINK(url, "Facebook")</code></td><td>Acceso directo en 1 clic</td></tr>
-                <tr><td><code>G</code></td><td><strong>Enlace_Maps</strong></td><td><code>=HYPERLINK(url, "Ver en Maps")</code></td><td>Verificación rápida de la ficha comercial</td></tr>
+                <tr><td><code>A</code></td><td><strong>Categoria</strong></td><td>Lista desplegable</td><td>8 rubros preconfigurados</td></tr>
+                <tr><td><code>B</code></td><td><strong>Nombre</strong></td><td>Texto izq.</td><td>Clave de deduplicación insensible a mayúsculas</td></tr>
+                <tr><td><code>C</code></td><td><strong>Telefono</strong></td><td>Texto centrado</td><td>Teléfono / WhatsApp del comercio</td></tr>
+                <tr><td><code>D</code></td><td><strong>Direccion</strong></td><td>Texto izq.</td><td>Ubicación comercial en Maps</td></tr>
+                <tr><td><code>E</code></td><td><strong>Instagram</strong></td><td><code>=HYPERLINK()</code></td><td>Enlace directo al perfil si existe</td></tr>
+                <tr><td><code>F</code></td><td><strong>Facebook</strong></td><td><code>=HYPERLINK()</code></td><td>Enlace directo a la fanpage si existe</td></tr>
+                <tr><td><code>G</code></td><td><strong>Enlace_Maps</strong></td><td><code>=HYPERLINK()</code></td><td>Link directo a la ficha de Google Maps</td></tr>
               </tbody>
             </table>
           </div>
         </section>
 
-        <!-- 05. Local API & Hardware Licensing -->
-        <section id="api" class="paper-card">
-          <span class="tech-marker">[ 05 — LICENCIAMIENTO HARDWARE UUID ]</span>
-          <h2 class="section-title" style="font-size: 1.75rem;">Activación vinculada a <code>DeviceID</code></h2>
-          <p class="section-subtitle" style="font-size: 0.94rem;">
-            El módulo <code>licensing/licensing_api.js</code> expone un endpoint Google Apps Script conectado a una hoja <code>Licencias</code> (<code>Licencia | Estado | DeviceID | FechaActivacion</code>) soportando <code>action=activate</code> y <code>action=check</code> vinculados al UUID hardware leído desde Electron IPC.
+        <section id="sheets" class="docs-card">
+          <span class="eyebrow-pill">04 · Google Sheets API v4</span>
+          <h2>Sincronización por lotes (<code>sheetsService.js</code>)</h2>
+          <p>
+            Cuando se configuran <code>GOOGLE_SHEETS_SPREADSHEET_ID</code> y <code>GOOGLE_SHEETS_CREDENTIALS_PATH</code> en <code>backend/.env</code>, <code>saveLeadsToSheetsBatch()</code> acumula registros en memoria y los envía en bloques de 50 filas.
           </p>
-          <div style="margin-top: 1.25rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
-            <a href="index.html#licencia" class="btn btn-emerald">Ver Licencia Perpetua</a>
-            <a href="https://github.com/joak1267/Scrap-Web-System" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Abrir Código en GitHub</a>
-          </div>
+        </section>
+
+        <section id="api" class="docs-card">
+          <span class="eyebrow-pill">05 · Licenciamiento Hardware UUID</span>
+          <h2>Validación por <code>DeviceID</code> y Apps Script</h2>
+          <p>
+            <code>preload.js</code> expone <code>window.electronAPI.getDeviceUuid()</code> para verificar la clave contra la hoja <code>Licencias</code> en <code>licensing/licensing_api.js</code> (acciones <code>activate</code> y <code>check</code>), vinculando cada licencia a un equipo Windows único.
+          </p>
+          <a href="index.html#licencia" class="btn btn-emerald">Ver Licencia Perpetua</a>
         </section>
       </div>
     </div>
@@ -232,25 +146,10 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-bottom" style="padding-top: 0;">
-        <span>Scrap Web System — Manual de Marca &amp; Documentación v2.0</span>
-        <span><a href="index.html" style="color: #34D399; font-weight: 600;">Volver a Scrap Web System</a></span>
+        <span>Scrap Web System — Documentación Técnica</span>
+        <span><a href="index.html" style="color: var(--emerald); font-weight: 600;">Volver a Scrap Web System</a></span>
       </div>
     </div>
   </footer>
-
-  <script>
-    const copyToast = document.getElementById('copy-toast');
-    document.querySelectorAll('.swatch-card').forEach(card => {
-      card.addEventListener('click', async () => {
-        const hex = card.getAttribute('data-hex');
-        try {
-          await navigator.clipboard.writeText(hex);
-          copyToast.textContent = `Copiado al portapapeles: ${hex}`;
-        } catch {
-          copyToast.textContent = `Color seleccionado: ${hex}`;
-        }
-      });
-    });
-  </script>
 </body>
 </html>
